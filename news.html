@@ -25,6 +25,8 @@
   header { background: var(--navy); color: #fff; padding: 18px 16px 14px; text-align: center; position: sticky; top: 0; z-index: 2; }
   header h1 { margin: 0; font-size: 21px; }
   header p { margin: 2px 0 0; color: #C9E6F5; font-size: 13px; }
+  header .home { display: inline-block; margin-top: 8px; color: #fff; text-decoration: none; font-size: 13px; font-weight: 700;
+                 border: 1px solid rgba(255,255,255,.55); border-radius: 999px; padding: 3px 12px; }
   main { padding: 14px 16px 40px; max-width: 560px; margin: 0 auto; }
   .bell { margin: 0 0 14px; background: var(--card); border: 2px solid var(--sky); border-radius: 14px; padding: 12px 14px;
           display: flex; gap: 10px; align-items: center; }
@@ -131,6 +133,7 @@
 <header>
   <h1>قناة يوسف نت</h1>
   <p>العروض والكروت المجانية وأخبار الشبكة</p>
+  <a class="home" id="home" hidden>🏠 صفحة حسابي في الشبكة</a>
 </header>
 <main>
   <div class="join" id="join" hidden>
@@ -173,6 +176,10 @@
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; };
   let mac = (q.get('mac') || '').replace(/[^0-9A-Fa-f:]/g, '');
   if (mac.replace(/:/g, '').length === 12) ls('yn-news-mac', mac); else mac = ls('yn-news-mac') || '';
+  // صفحة الدخول بالآي بي (y.net ما تنفتح مع VPN أو الترحيل الخاص بعد الدخول): من زر القناة في صفحة الهوتسبوت
+  let home = q.get('home') || '';
+  if (/^http:\/\/(\d{1,3}\.){3}\d{1,3}\/$/.test(home)) ls('yn-news-home', home); else home = ls('yn-news-home') || '';
+  if (/^http:\/\/(\d{1,3}\.){3}\d{1,3}\/$/.test(home)) { const h = document.getElementById('home'); h.href = home; h.hidden = false; }
   let dev = ls('yn-news-dev');
   if (!dev || !/^[A-Za-z0-9_-]{16,64}$/.test(dev)) {
     dev = ''; const c = 'abcdefghijklmnopqrstuvwxyz0123456789';
