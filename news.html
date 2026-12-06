@@ -176,7 +176,9 @@
   let dev = ls('yn-news-dev');
   if (!dev || !/^[A-Za-z0-9_-]{16,64}$/.test(dev)) {
     dev = ''; const c = 'abcdefghijklmnopqrstuvwxyz0123456789';
-    for (let i = 0; i < 24; i++) dev += c.charAt(Math.floor(Math.random() * 36));
+    // عشوائي آمن (update_v90): رقم الجوال هو اللي يحمي رسايل العضو وكروته
+    const r = new Uint8Array(24); try { crypto.getRandomValues(r); } catch (e) { for (let i = 0; i < 24; i++) r[i] = Math.floor(Math.random() * 256); }
+    for (let i = 0; i < 24; i++) dev += c.charAt(r[i] % 36);
     ls('yn-news-dev', dev);
   }
   let me = null; // عضو القناة (news_me)
@@ -216,9 +218,10 @@
         note.textContent = r.error === 'finished' ? 'خلصت الكروت، انتظر العرض الجاي' : r.error === 'members_only'
           ? 'هذا العرض للأعضاء: انضم للقناة فوق' : r.error === 'not_here'
           ? 'هذا العرض لمنطقة ثانية' : r.error === 'draw' ? 'هذا سحب: اشترك فيه وانتظر النتيجة'
-          : r.error === 'banned' ? 'هذا العرض مو متاح لك' : r.error === 'need_wifi'
+          : r.error === 'banned' ? 'هذا العرض مو متاح لك' : r.error === 'taken'
+          ? 'جوالك أخذ كرت من هذا العرض من قبل (من متصفح ثاني). لو ضاع منك الرقم كلّم يوسف نت' : r.error === 'need_wifi'
           ? 'افتح القناة من صفحة شبكة يوسف نت عشان تاخذ الكرت' : 'ما قدرنا نعطيك الكرت، جرّب مرة ثانية';
-        b.textContent = 'خذ كرتك المجاني'; b.disabled = r.error === 'finished';
+        b.textContent = 'خذ كرتك المجاني'; b.disabled = r.error === 'finished' || r.error === 'taken';
       } catch (e) { note.className = 'bad'; note.textContent = 'تأكد إنك متصل بالنت وجرّب مرة ثانية'; b.disabled = false; b.textContent = 'خذ كرتك المجاني'; }
     };
     box.appendChild(b); box.appendChild(note);
@@ -268,9 +271,10 @@
         note.textContent = r.error === 'closed' ? 'انتهى وقت الاشتراك، النتيجة قريب' : r.error === 'members_only'
           ? 'السحب للأعضاء: انضم للقناة فوق' : r.error === 'not_here' ? 'هذا السحب لمنطقة ثانية'
           : r.error === 'banned' ? 'ما تقدر تشترك في هذا السحب' : r.error === 'need_push' ? 'لازم تفعّل الإشعارات عشان تشترك'
+          : r.error === 'joined_late' ? 'هذا السحب للأعضاء اللي انضموا قبل ما ينزل، انتظر السحب الجاي'
           : r.error === 'need_wifi'
           ? 'افتح القناة من صفحة شبكة يوسف نت عشان تشترك' : 'ما قدرنا نسجّلك، جرّب مرة ثانية';
-        b.textContent = 'اشترك في السحب'; b.disabled = r.error === 'closed';
+        b.textContent = 'اشترك في السحب'; b.disabled = r.error === 'closed' || r.error === 'joined_late';
       } catch (e) { note.className = 'bad'; note.textContent = 'تأكد إنك متصل بالنت وجرّب مرة ثانية'; b.disabled = false; b.textContent = 'اشترك في السحب'; }
     };
     box.appendChild(b); box.appendChild(note);
