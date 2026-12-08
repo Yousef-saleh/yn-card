@@ -49,6 +49,20 @@
   .free.draw { border-style: solid; background: rgba(91, 194, 238, .08); }
   .free .big { font-size: 20px; font-weight: 700; margin: 4px 0; }
   .free .win { font-size: 18px; font-weight: 700; color: var(--sky); margin-top: 4px; }
+  /* update_v102: تبريكات الفائز (🎉 👏 ❤️ 🔥) */
+  .free .wr { margin-top: 10px; padding: 10px 8px 8px; border-radius: 12px; background: rgba(255,255,255,.05); }
+  .free .wr.me { background: linear-gradient(135deg, rgba(255,193,7,.22), rgba(91,194,238,.18)); box-shadow: 0 0 0 2px rgba(255,193,7,.55) inset; }
+  .free .wn { font-size: 18px; font-weight: 700; color: var(--sky); }
+  .free .wr.me .wn { color: #FFC107; }
+  .free .chs { display: flex; justify-content: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .free button.ch { width: auto; margin: 0; padding: 6px 12px; font-size: 20px; border-radius: 20px; background: rgba(255,255,255,.08);
+    color: inherit; border: 1.5px solid transparent; display: inline-flex; align-items: center; gap: 5px; transition: transform .12s; }
+  .free button.ch b { font-size: 14px; font-weight: 700; direction: ltr; min-width: 8px; }
+  .free button.ch.on { border-color: #FFC107; background: rgba(255,193,7,.18); }
+  .free button.ch:active { transform: scale(1.25); }
+  .free button.ch:disabled { opacity: .5; }
+  .free .wsum { font-size: 13px; margin-top: 6px; opacity: .85; }
+  .yn-burst { position: fixed; z-index: 9999; pointer-events: none; font-size: 22px; line-height: 1; }
   .muted { color: var(--muted); font-size: 13px; line-height: 1.7; }
   .bad { color: var(--bad); } .ok { color: var(--ok); }
   .empty { text-align: center; color: var(--muted); padding: 40px 10px; }
@@ -310,12 +324,83 @@
   let draws = {}; // السحوبات (news_draw_info، update_v58)
 
   // خبر سحب: قبل الوقت "اشترك في السحب"، وبعده الفائزين (والفائز يطلع له كرته من my_card)
+  // ---------- تبريكات الفائز (update_v102) ----------
+  const CHEERS = ['🎉', '👏', '❤️', '🔥'];
+  const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // إيموجي تنطلق من [from] (زر أو بطاقة) وتختفي
+  function burst(from, emoji, n = 14) {
+    if (calm || !from.getBoundingClientRect || !document.body.animate) return;
+    const r = from.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    for (let i = 0; i < n; i++) {
+      const s = el('span', 'yn-burst', i % 3 ? emoji : ['✨', '🎊', '⭐'][(i / 3 | 0) % 3]);
+      s.style.left = x + 'px'; s.style.top = y + 'px';
+      document.body.appendChild(s);
+      const a = Math.PI * 2 * i / n + Math.random() * .5, dist = 60 + Math.random() * 70;
+      const dx = Math.cos(a) * dist, dy = Math.sin(a) * dist - 40;
+      const an = s.animate([
+        { transform: 'translate(-50%,-50%) scale(.4)', opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.1)`, opacity: 1, offset: .6 },
+        { transform: `translate(calc(-50% + ${dx * 1.1}px), calc(-50% + ${dy + 60}px)) scale(.7)`, opacity: 0 },
+      ], { duration: 900 + Math.random() * 300, easing: 'cubic-bezier(.2,.8,.3,1)' });
+      an.onfinish = () => s.remove();
+    }
+  }
+  function winnerEl(p, d, i) {
+    const c = (d.cheers || [])[i] || { counts: {}, total: 0 };
+    const w = el('div', 'wr' + (c.me ? ' me' : ''));
+    w.appendChild(el('div', 'wn', (c.me ? '🏆 أنت الفائز: ' : '🏆 ') + d.winners[i]));
+    const note = el('div', 'muted');
+    if (c.me) {
+      const nm = (c.names || []).filter(Boolean);
+      w.appendChild(el('div', 'wsum', c.total ? '🎉 ' + c.total + (c.total === 1 ? ' عضو بارك لك' : c.total <= 10 ? ' أعضاء باركوا لك' : ' عضو باركوا لك')
+        + (nm.length ? ': ' + nm.join('، ') + (c.total > nm.length ? ' وغيرهم' : '') : '') : 'مبروك! لما يباركون لك تطلع أسماؤهم هنا'));
+      // احتفال أول ما يفتح، ومع كل تبريكات جديدة
+      const k = 'yn-cheer-seen-' + p.id + '-' + i;
+      let seen = 0; try { seen = +localStorage.getItem(k) || 0; } catch (e) {}
+      if (c.total > seen || !seen) {
+        setTimeout(() => burst(w, '🎉', 22), 400);
+        try { localStorage.setItem(k, String(Math.max(c.total, 1))); } catch (e) {}
+      }
+    }
+    const row = el('div', 'chs');
+    for (const k of CHEERS) {
+      const b = el('button', 'ch' + (c.mine === k ? ' on' : ''));
+      b.type = 'button'; b.setAttribute('aria-label', 'بارك ' + k);
+      b.appendChild(el('span', '', k));
+      const n = (c.counts || {})[k] || 0;
+      b.appendChild(el('b', '', n ? String(n) : ''));
+      // الفائز يشوف العدد بس
+      b.disabled = c.me || !d.cheer_open;
+      b.onclick = async () => {
+        if (!me) { note.className = 'bad'; note.textContent = 'انضم للقناة فوق عشان تبارك'; return; }
+        const kind = c.mine === k ? null : k;
+        if (kind) burst(b, k);
+        row.querySelectorAll('button').forEach((x) => { x.disabled = true; });
+        try {
+          const r = await rpc('news_draw_cheer', { p_post: p.id, p_idx: i, p_device: dev, p_kind: kind });
+          if (r.ok) { d.cheers = r.cheers; w.replaceWith(winnerEl(p, d, i)); return; }
+          note.className = 'bad';
+          note.textContent = r.error === 'members_only' ? 'انضم للقناة فوق عشان تبارك' : r.error === 'closed' ? 'انتهى وقت التبريكات'
+            : r.error === 'too_many' ? 'ضغط كثير، جرّب بعد شوي' : 'ما انحفظ، جرّب مرة ثانية';
+        } catch (e) { note.className = 'bad'; note.textContent = 'تأكد إنك متصل بالنت وجرّب مرة ثانية'; }
+        row.querySelectorAll('button').forEach((x) => { x.disabled = c.me || !d.cheer_open; });
+      };
+      row.appendChild(b);
+    }
+    w.appendChild(row);
+    if (!c.me && d.cheer_open) w.appendChild(el('div', 'muted', c.mine ? 'باركت ' + c.mine + ' · اضغطه مرة ثانية عشان تشيله' : 'بارك له 👆'));
+    w.appendChild(note);
+    return w;
+  }
+
   function drawBox(p, d) {
     if (p.my_card) return freeBox(p);
     const box = el('div', 'free draw');
     if (d.drawn) {
       box.appendChild(el('div', 'big', '🎉 انسحب السحب'));
-      box.appendChild(el('div', 'win', d.winners.length ? 'الفائز: ' + d.winners.join('، ') : 'ما اشترك أحد'));
+      if (!d.winners.length) box.appendChild(el('div', 'win', 'ما اشترك أحد'));
+      else if (!d.cheers) box.appendChild(el('div', 'win', 'الفائز: ' + d.winners.join('، '))); // قبل update_v102
+      else d.winners.forEach((n, i) => box.appendChild(winnerEl(p, d, i)));
       if (p.free_left > 0) { box.appendChild(el('div', 'muted', 'باقي ' + p.free_left + ' كرت للأسرع من الأعضاء')); box.appendChild(freeBox(p)); }
       else box.appendChild(el('div', 'muted', 'انتظر السحب الجاي، ولا تنسى تفعّل الإشعارات'));
       return box;
