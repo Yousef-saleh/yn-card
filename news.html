@@ -99,20 +99,58 @@
   .chat .tt small i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #25D366; margin-left: 5px; vertical-align: middle; }
   /* update_v87: صور ورسائل صوتية */
   .chat .m .im { display: block; max-width: 220px; max-height: 260px; border-radius: 8px; margin-bottom: 2px; cursor: pointer; }
-  .chat .m .vc { display:flex; align-items:center; gap:8px; min-width:210px; max-width:100%; padding:4px 0 2px; }
-  .chat .m .vp { flex:none; width:38px; height:38px; border-radius:50%; background:#00A884; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 1px 2px rgba(0,0,0,.2); }
-  .chat .m .vp svg { width:22px; height:22px; }
-  .chat .m .vw { flex:1; display:flex; align-items:center; gap:2px; height:30px; cursor:pointer; min-width:0; }
-  .chat .m .vb { flex:1; min-width:2px; max-width:4px; border-radius:2px; background:currentColor; opacity:.35; }
-  .chat .m .vb.on { background:#00A884; opacity:1; }
-  .chat .m .vt { flex:none; font-size:12px; opacity:.75; direction:ltr; min-width:30px; text-align:center; }
+  /* ألبوم: صور ورا بعض من نفس الطرف (مثل الواتساب) */
+  .chat .alb { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 232px; margin-bottom: 2px; }
+  .chat .alb .ai { position: relative; height: 114px; border-radius: 6px; overflow: hidden; cursor: pointer; background: rgba(0,0,0,.08); }
+  .chat .alb.n2 .ai { height: 156px; }
+  .chat .alb.n3 .ai:first-child { grid-column: 1 / 3; }
+  .chat .alb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .chat .alb .more { position: absolute; inset: 0; background: rgba(0,0,0,.5); color: #fff; font-size: 26px; font-weight: 700; display: flex; align-items: center; justify-content: center; direction: ltr; }
+  .gal { position: fixed; inset: 0; z-index: 9999; background: #000; display: flex; align-items: center; justify-content: center; touch-action: pan-y; }
+  .gal img { max-width: 100%; max-height: 100%; object-fit: contain; user-select: none; }
+  .gal button { position: absolute; background: rgba(255,255,255,.14); border: 0; color: #fff; border-radius: 50%; width: 44px; height: 44px; font-size: 24px; cursor: pointer; }
+  .gal .gx { top: 14px; left: 14px; }
+  .gal .gp { right: 10px; top: 50%; margin-top: -22px; }
+  .gal .gn { left: 10px; top: 50%; margin-top: -22px; }
+  .gal .gc { position: absolute; top: 22px; right: 0; left: 0; text-align: center; color: #fff; font-size: 14px; pointer-events: none; direction: ltr; }
+  .chat .m .vc{display:flex;align-items:center;gap:6px;min-width:232px;max-width:100%;padding:4px 0 2px;direction:ltr}
+  .chat .m .vp{flex:none;width:34px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.7}
+  .chat .m .vp svg{width:34px;height:34px}
+  .chat .m .vm{flex:1;min-width:0;display:flex;flex-direction:column}
+  .chat .m .vw{position:relative;display:flex;align-items:center;justify-content:space-between;height:30px;cursor:pointer;touch-action:none;margin:0 6px}
+  .chat .m .vb{width:3px;flex:none;border-radius:2px;background:currentColor;opacity:.3}
+  .chat .m .vb.on{opacity:.9}
+  .chat .m .vd{position:absolute;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:currentColor}
+  .chat .m .vt{font-size:11.5px;opacity:.7;margin:1px 6px 0}
+  .chat .m .va{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:#073449;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px}
+  .chat .m .va img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+  .chat .m .vmic{position:absolute;left:-7px;bottom:-5px;width:20px;height:20px;color:#8696A0}
+  .chat .m .vmic svg{width:20px;height:20px}
+  .chat .m .vmic.on{color:#34B7F1}
+  .chat .m .fpdf { display: flex; align-items: center; gap: 8px; min-width: 180px; max-width: 240px; padding: 8px 10px; border-radius: 8px;
+                 background: rgba(0,0,0,.06); color: inherit; text-decoration: none; margin-bottom: 2px; }
+  .chat .m .fpdf b { display: flex; align-items: center; justify-content: center; width: 34px; height: 40px; flex: none; border-radius: 4px;
+                   background: #E53935; color: #fff; font-size: 10px; }
+  .chat .m .fpdf span { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 13px; line-height: 1.4; }
   /* مثل واتساب: حقل مدوّر فيه المشبك والكاميرا، وزر أخضر مدوّر: مايك والحقل فاضي، وإرسال لما تكتب */
   .chat form { align-items: flex-end; }
   .chat .pill { flex: 1; min-width: 0; display: flex; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding-inline-start: 14px; min-height: 46px; box-sizing: border-box; }
   .chat .pill input { border: 0; outline: none; background: transparent; padding: 11px 0; font: inherit; font-size: 15px; color: #10222C; }
   .chat .ib { background: none; padding: 0; width: 38px; height: 44px; display: flex; align-items: center; justify-content: center; flex: none; border-radius: 50%; }
   .chat .ib svg { width: 24px; height: 24px; }
-  .chat .ib.clip svg { transform: rotate(45deg); }
+  .chat .ib.plus svg { width: 30px; height: 30px; }
+  .chat .ib.cam svg { width: 26px; height: 26px; }
+  .chat form { position: relative; }
+  .chat #cHold { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+  .chat #cHold[hidden] { display: none; }
+  .chat #cHold .dot svg { width: 22px; height: 22px; display: block; animation: ynRec 1s ease-in-out infinite; }
+  .chat #cHold small { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chat #cLock { position: absolute; right: 4px; bottom: 60px; display: flex; flex-direction: column; align-items: center; padding: 8px 6px;
+                 background: #fff; border-radius: 22px; box-shadow: 0 2px 8px rgba(0,0,0,.25); transition: transform .05s; }
+  .chat #cLock[hidden] { display: none; }
+  .chat #cLock svg { width: 22px; height: 22px; }
+  .chat #cMic { touch-action: none; transition: transform .12s, background .12s; }
+  .chat #cMic.holding { transform: scale(1.25); background: #E53935; }
   .chat .go { flex: none; width: 46px; height: 46px; border-radius: 50%; padding: 0; background: #00A884; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
   .chat .go[hidden] { display: none; }
   .chat .go svg { width: 22px; height: 22px; }
@@ -161,9 +199,10 @@
     <div class="pin" id="cPin"></div>
     <div class="msgs" id="cMsgs"></div>
     <div class="rp" id="cRp"><span></span><button type="button" aria-label="إلغاء الرد">&times;</button></div>
-    <form id="cForm"><div class="pill"><input id="cText" maxlength="500" placeholder="اكتب ردك…" autocomplete="off"><button class="ib clip" type="button" id="cImg" aria-label="صورة من الجوال"><svg viewBox="0 0 24 24"><path fill="#54656F" d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5a2.5 2.5 0 0 1 5 0v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5a2.5 2.5 0 0 0 5 0V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z"/></svg></button><button class="ib" type="button" id="cCam" aria-label="الكاميرا"><svg viewBox="0 0 24 24"><path fill="#54656F" d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg></button></div><button class="go" type="button" id="cMic" aria-label="رسالة صوتية" hidden><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg></button><button class="go" type="submit" id="cSend" aria-label="إرسال"><svg viewBox="0 0 24 24" class="flip"><path fill="#fff" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button></form>
-    <input type="file" id="cFile" accept="image/*" hidden><input type="file" id="cCamFile" accept="image/*" capture="environment" hidden>
-    <div class="rec" id="cRec"><button class="ib" type="button" id="cRecX" aria-label="إلغاء"><svg viewBox="0 0 24 24"><path fill="#54656F" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button><div class="pill"><span class="dot"><svg viewBox="0 0 24 24"><path fill="#E53935" d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg></span><span id="cRecT">0:00</span><small>يسجّل…</small></div><button class="go" type="button" id="cRecS" aria-label="إرسال"><svg viewBox="0 0 24 24" class="flip"><path fill="#fff" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button></div>
+    <!-- مثل الواتساب (بطلب يوسف): المايك/الإرسال والكاميرا يمين، والحقل، والرفع (+ صورة أو PDF) يسار -->
+    <form id="cForm"><button class="go" type="button" id="cMic" aria-label="رسالة صوتية: اضغط وكلّم" hidden><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg></button><button class="go" type="submit" id="cSend" aria-label="إرسال"><svg viewBox="0 0 24 24" class="flip"><path fill="#fff" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button><span id="cLock" hidden><svg viewBox="0 0 24 24"><path fill="#54656F" d="M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6-9h-1V6A5 5 0 0 0 7 6h1.9a3.1 3.1 0 0 1 6.2 0v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg><svg viewBox="0 0 24 24"><path fill="#54656F" d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></span><button class="ib cam" type="button" id="cCam" aria-label="الكاميرا"><svg viewBox="0 0 24 24"><path fill="#54656F" d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg></button><div class="pill"><input id="cText" maxlength="500" placeholder="اكتب ردك…" autocomplete="off"><span id="cHold" hidden><span class="dot"><svg viewBox="0 0 24 24"><path fill="#E53935" d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg></span><b id="cHoldT">0:00</b><small>↑ اسحب لفوق للقفل · لجنب للإلغاء</small></span></div><button class="ib plus" type="button" id="cImg" aria-label="صورة أو ملف PDF"><svg viewBox="0 0 24 24"><path fill="#54656F" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button></form>
+    <input type="file" id="cFile" accept="image/*,application/pdf,.pdf" multiple hidden><input type="file" id="cCamFile" accept="image/*" capture="environment" hidden>
+    <div class="rec" id="cRec"><button class="go" type="button" id="cRecS" aria-label="إرسال"><svg viewBox="0 0 24 24" class="flip"><path fill="#fff" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button><button class="ib" type="button" id="cRecP" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24"><path fill="#54656F" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></button><div class="pill"><span class="dot"><svg viewBox="0 0 24 24"><path fill="#E53935" d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg></span><span id="cRecT">0:00</span><small id="cRecH">يسجّل…</small></div><button class="ib" type="button" id="cRecX" aria-label="حذف"><svg viewBox="0 0 24 24"><path fill="#E53935" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button></div>
     <div class="bad" id="cErr"></div>
   </div>
   <div class="bell" id="bell" hidden>
@@ -197,14 +236,14 @@
   let me = null; // عضو القناة (news_me)
   // ملف المدير (update_v96): اسمه وصورته في رأس الرسائل وعلى ردوده؛ قبل v96 يبقى "يوسف نت"
   // v97: السطر تحت اسمه و"متصل الحين" (تطبيقه مفتوح)، يتجدد كل دقيقة والصفحة ظاهرة
-  let adminName = 'يوسف نت';
+  let adminName = 'يوسف نت', adminAvUrl = '';
   async function loadAdminProfile(first) {
     try {
       const p = await rpc('chat_admin_profile', {});
       if (!p) return;
       if (first && p.name) { adminName = p.name; document.getElementById('cTitle').textContent = '💬 رسائلك مع ' + p.name; }
       if (first && p.avatar) {
-        const im = document.createElement('img'); im.alt = ''; im.onerror = () => { document.getElementById('cAp').hidden = true; }; im.src = SUPABASE_URL + '/storage/v1/object/public/chat/' + p.avatar;
+        const im = document.createElement('img'); im.alt = ''; im.onerror = () => { document.getElementById('cAp').hidden = true; }; im.src = adminAvUrl = SUPABASE_URL + '/storage/v1/object/public/chat/' + p.avatar;
         const ap = document.getElementById('cAp'); ap.appendChild(im); ap.hidden = false;
         const ct = document.getElementById('cTitle'); ct.textContent = ct.textContent.replace(/^💬 /, ''); // الصورة بدل الأيقونة
         ap.onclick = () => window.open(im.src, '_blank');
@@ -500,39 +539,58 @@
   var vcCache={},vcStop=null,vcCur=null;
 // الصوت الشغّال انشال من الصفحة (انحذف أو المحادثة تقفلت): يوقف
 function vcCheck(){if(vcStop&&(!vcCur||!document.documentElement.contains(vcCur))){vcStop();vcStop=null;vcCur=null;}}
-  var VC_PLAY='<svg viewBox="0 0 24 24"><path fill="#fff" d="M8 5v14l11-7z"/></svg>';
-  var VC_PAUSE='<svg viewBox="0 0 24 24"><path fill="#fff" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+  var VC_PLAY='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>';
+  var VC_PAUSE='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.2c.44 0 .8.36.8.8v12.4c0 .44-.36.8-.8.8H7a.8.8 0 0 1-.8-.8V5.8c0-.44.36-.8.8-.8zm6.8 0H17c.44 0 .8.36.8.8v12.4c0 .44-.36.8-.8.8h-3.2a.8.8 0 0 1-.8-.8V5.8c0-.44.36-.8.8-.8z"/></svg>';
+  var VC_MIC='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>';
   function vcFmt(v){v=Math.max(0,Math.round(v||0));return Math.floor(v/60)+':'+(v%60<10?'0':'')+(v%60);}
-  function vplayer(src,secs,seed){
-   if(vcCache[src])return vcCache[src];
-   var w=document.createElement('div');w.className='vc';
-   var b=document.createElement('span');b.className='vp';b.innerHTML=VC_PLAY;b.setAttribute('role','button');b.setAttribute('aria-label','تشغيل');
-   var wv=document.createElement('span');wv.className='vw';
-   var tm=document.createElement('span');tm.className='vt';
-   var bars=[],n=30,x=(seed||7)%2147483646+1;
-   for(var i=0;i<n;i++){x=x*16807%2147483647;var s=document.createElement('span');s.className='vb';s.style.height=(5+x%19)+'px';wv.appendChild(s);bars.push(s);}
-   w.appendChild(b);w.appendChild(wv);w.appendChild(tm);
+  function vplayer(src,secs,seed,av){
+   // اللاعب محفوظ: لو صورة العرض وصلت بعد (ملف المدير يتحمّل بعد أول رسم) تتحدّث
+  if(vcCache[src]){var cw=vcCache[src];if(av&&av.img&&cw._avImg!==av.img&&cw._va){var ci=document.createElement('img');ci.alt='';ci.src=av.img;var cm=cw._va.querySelector('.vmic');cw._va.innerHTML='';cw._va.appendChild(ci);if(cm)cw._va.appendChild(cm);cw._avImg=av.img;}return cw;}
+   var D=document,w=D.createElement('div');w.className='vc';
+   var b=D.createElement('span');b.className='vp';b.innerHTML=VC_PLAY;b.setAttribute('role','button');b.setAttribute('aria-label','تشغيل');
+   var mid=D.createElement('span');mid.className='vm';
+   var wv=D.createElement('span');wv.className='vw';
+   var dot=D.createElement('i');dot.className='vd';
+   var tm=D.createElement('span');tm.className='vt';
+   var bars=[],n=34,x=(seed||7)%2147483646+1;
+   for(var i=0;i<n;i++){x=x*16807%2147483647;var s=D.createElement('span');s.className='vb';s.style.height=Math.round((6+x%20)*((i<3||i>n-4)?0.5:1))+'px';wv.appendChild(s);bars.push(s);}
+   wv.appendChild(dot);mid.appendChild(wv);mid.appendChild(tm);w.appendChild(b);w.appendChild(mid);
+   // صورة العرض ومايك صغير عليها (مثل الواتساب)
+   var mic=null;
+   if(av){var va=D.createElement('span');va.className='va';var ch=D.createTextNode(av.ch||'');
+    if(av.img){var vi=D.createElement('img');vi.alt='';vi.onerror=function(){if(vi.parentNode)va.removeChild(vi);va.insertBefore(ch,va.firstChild);};vi.src=av.img;va.appendChild(vi);}
+    else va.appendChild(ch);
+    mic=D.createElement('span');mic.className='vmic';mic.innerHTML=VC_MIC;va.appendChild(mic);w.appendChild(va);w._va=va;w._avImg=av.img||'';}
    function time(v){tm.textContent=vcFmt(v);}
    time(secs);
-   var au=null,dur=secs||0;
-   function paint(f){var k=Math.round(Math.max(0,Math.min(1,f))*n);for(var i=0;i<n;i++)bars[i].className=i<k?'vb on':'vb';}
-   function icon(p){b.innerHTML=p?VC_PAUSE:VC_PLAY;}
+   var au=null,dur=secs||0,pend=0,drag=false,last=0;
+   function paint(f){f=Math.max(0,Math.min(1,f));var k=Math.round(f*n);for(var i=0;i<n;i++)bars[i].className=i<k?'vb on':'vb';dot.style.left=(f*100)+'%';}
+   paint(0);
+   function icon(p){b.innerHTML=p?VC_PAUSE:VC_PLAY;if(mic&&p)mic.className='vmic on';}
    function stop(){if(au)au.pause();icon(false);}
    function get(){if(au)return au;au=new Audio(src);au.preload='auto';
-    au.addEventListener('loadedmetadata',function(){if(au.duration&&isFinite(au.duration))dur=au.duration;},false);
-    au.addEventListener('timeupdate',function(){paint(dur?au.currentTime/dur:0);time(au.currentTime);},false);
+    au.addEventListener('loadedmetadata',function(){if(au.duration&&isFinite(au.duration))dur=au.duration;if(pend>0){try{au.currentTime=pend*dur;}catch(e){}pend=0;}},false);
+    au.addEventListener('timeupdate',function(){if(drag)return;paint(dur?au.currentTime/dur:0);time(au.currentTime);},false);
     au.addEventListener('ended',function(){icon(false);paint(0);time(dur);if(vcStop===stop)vcStop=null;},false);
     au.addEventListener('error',function(){icon(false);tm.textContent='!';},false);
     return au;}
+   // الموجة يسار لليمين مثل الواتساب: الضغط أو سحب النقطة يقدّم (حتى قبل التشغيل)
+   function frac(cx){var r=wv.getBoundingClientRect();return r.width?Math.max(0,Math.min(1,(cx-r.left)/r.width)):0;}
+   function show(f){last=f;paint(f);time(f*(dur||secs||0));}
+   function apply(f){show(f);if(au&&au.readyState>0&&dur){try{au.currentTime=f*dur;}catch(e){}}else pend=f;}
    function stopEv(ev){ev.stopPropagation();}
-   // اللمس على الزر والموجة ما يوصل للفقاعة (وإلا السحب يحسب من مكان لمسة قديمة ويفتح الرد لحاله)
-  var tev=['touchstart','touchmove','touchend'];for(var ti=0;ti<3;ti++){b.addEventListener(tev[ti],stopEv,false);wv.addEventListener(tev[ti],stopEv,false);}
+   b.addEventListener('touchstart',stopEv,false);b.addEventListener('touchmove',stopEv,false);b.addEventListener('touchend',stopEv,false);
+   wv.addEventListener('touchstart',function(ev){ev.stopPropagation();drag=true;if(ev.touches&&ev.touches[0])show(frac(ev.touches[0].clientX));},false);
+   wv.addEventListener('touchmove',function(ev){ev.stopPropagation();if(ev.cancelable)ev.preventDefault();if(ev.touches&&ev.touches[0])show(frac(ev.touches[0].clientX));},{passive:false});
+   wv.addEventListener('touchend',function(ev){ev.stopPropagation();drag=false;apply(last);},false);
+   wv.addEventListener('mousedown',function(ev){ev.stopPropagation();ev.preventDefault();drag=true;show(frac(ev.clientX));
+    var mv=function(e){show(frac(e.clientX));},up=function(){drag=false;apply(last);D.removeEventListener('mousemove',mv,false);D.removeEventListener('mouseup',up,false);};
+    D.addEventListener('mousemove',mv,false);D.addEventListener('mouseup',up,false);},false);
+   wv.onclick=function(ev){ev.stopPropagation();};
    b.onclick=function(ev){ev.stopPropagation();var a=get();
-    if(a.paused){if(vcStop&&vcStop!==stop)vcStop();vcStop=stop;vcCur=w;icon(true);var p=a.play();if(p&&p.catch)p.catch(function(){icon(false);});}
+    if(a.paused){if(vcStop&&vcStop!==stop)vcStop();vcStop=stop;vcCur=w;if(pend>0&&a.readyState>0&&dur){try{a.currentTime=pend*dur;}catch(e){}pend=0;}
+     icon(true);var p=a.play();if(p&&p.catch)p.catch(function(){icon(false);});}
     else stop();};
-   // الموجة من اليمين لليسار (الصفحة عربية)
-   wv.onclick=function(ev){ev.stopPropagation();var a=get();var r=wv.getBoundingClientRect();
-    var f=(r.right-ev.clientX)/r.width;if(!dur)return;try{a.currentTime=Math.max(0,Math.min(1,f))*dur;}catch(e){}paint(f);time(f*dur);};
    vcCache[src]=w;return w;}
   function showReply() {
     const rp = document.getElementById('cRp');
@@ -541,13 +599,64 @@ function vcCheck(){if(vcStop&&(!vcCur||!document.documentElement.contains(vcCur)
     rp.style.display = 'flex';
   }
   document.querySelector('#cRp button').onclick = () => { replyTo = null; showReply(); };
+  // عارض الصور داخل الصفحة: التالي والسابق بالسحب أو الأزرار، و✕ أو Esc يقفل
+  function gallery(urls, i) {
+    const g = el('div', 'gal'), im = el('img'), c = el('div', 'gc');
+    const x = el('button', 'gx', '✕'), p = el('button', 'gp', '›'), n = el('button', 'gn', '‹');
+    const show = () => { im.src = urls[i]; c.textContent = urls.length > 1 ? (i + 1) + ' / ' + urls.length : ''; p.hidden = i === 0; n.hidden = i === urls.length - 1; };
+    const go = (k) => { if (i + k >= 0 && i + k < urls.length) { i += k; show(); } };
+    // زر الرجوع في الأندرويد يقفل العارض بس (مو يطلع من الصفحة)
+    let hs = false;
+    const pop = () => { hs = false; window.removeEventListener('popstate', pop); g.remove(); document.removeEventListener('keydown', key); };
+    const close = () => { g.remove(); document.removeEventListener('keydown', key); window.removeEventListener('popstate', pop); if (hs) { hs = false; history.back(); } };
+    const key = (e) => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') go(1); else if (e.key === 'ArrowRight') go(-1); };
+    x.onclick = close; p.onclick = (e) => { e.stopPropagation(); go(-1); }; n.onclick = (e) => { e.stopPropagation(); go(1); };
+    g.onclick = (e) => { if (e.target === g) close(); };
+    let x0 = null;
+    g.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    g.addEventListener('touchend', (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); });
+    document.addEventListener('keydown', key);
+    g.append(im, c, x, p, n); show(); document.body.appendChild(g);
+    try { history.pushState({ ynGal: 1 }, ''); hs = true; window.addEventListener('popstate', pop); } catch (e) {}
+  }
+  // صور ورا بعض من نفس الطرف خلال دقيقتين (بدون رد) = ألبوم واحد (مثل الواتساب)
+  const albumable = (m) => m.mk === 'image' && m.media && !m.deleted && !m.reply;
+  function groupAlbums(list) {
+    const out = [];
+    for (const m of list) {
+      const last = out[out.length - 1], prev = Array.isArray(last) ? last[last.length - 1] : last;
+      if (prev && albumable(m) && albumable(prev) && prev.admin === m.admin && Math.abs(Date.parse(m.at) - Date.parse(prev.at)) <= 120000) {
+        if (Array.isArray(last)) last.push(m); else out[out.length - 1] = [prev, m];
+      } else out.push(m);
+    }
+    return out;
+  }
+  function albumEl(g, t) {
+    const d = el('div', 'm ' + (g[0].admin ? 'a' : 'me'));
+    d.style.background = g[0].admin ? t[2] : t[1]; d.style.color = t[3];
+    const box = el('div', 'alb n' + Math.min(g.length, 4)), urls = g.map((m) => FILE + m.media);
+    g.slice(0, 4).forEach((m, i) => {
+      const c = el('div', 'ai'), im = el('img'); im.src = urls[i]; im.loading = 'lazy'; c.appendChild(im);
+      if (i === 3 && g.length > 4) c.appendChild(el('span', 'more', '+' + (g.length - 4)));
+      c.onclick = () => { if (document.getElementById('cMenu').style.display !== 'flex') gallery(urls, i); }; // الضغطة المطوّلة فتحت القائمة
+      if (!chatLegacy) hold(c, m); // ضغطة مطوّلة على الصورة = قائمتها (تفاعل، رد، حذف عندي)
+      box.appendChild(c);
+    });
+    d.appendChild(box);
+    const lastM = g[g.length - 1];
+    const sm = el('small', '', (g.some((m) => m.pinned) ? '📌 ' : '') + (lastM.admin ? adminName + ' · ' : '') + g.length + ' صور · ' + when(lastM.at)); sm.style.color = t[4]; d.appendChild(sm);
+    const rs = [...new Set(g.flatMap((m) => [m.ra, m.ru]).filter(Boolean))];
+    if (rs.length) { d.appendChild(el('em', '', rs.join(' '))); d.classList.add('rx'); }
+    return d;
+  }
   function renderChat() {
     const t = THEMES[chatTheme] || THEMES.default, hid = hiddenIds(), list = document.getElementById('cMsgs');
     list.style.background = t[0]; list.innerHTML = '';
     const pins = [];
-    for (const m of chatMsgs) {
+    for (const m of chatMsgs) if (!hid.has(String(m.id)) && m.pinned && !m.deleted) pins.push(m);
+    for (const m of groupAlbums(chatLegacy ? chatMsgs : chatMsgs.filter((x) => !hid.has(String(x.id))))) {
+      if (Array.isArray(m)) { list.appendChild(albumEl(m, t)); continue; }
       if (hid.has(String(m.id))) continue;
-      if (m.pinned && !m.deleted) pins.push(m);
       const text = chatLegacy ? m.body : (m.deleted ? '🚫 انحذفت هذي الرسالة' : m.text);
       const d = el('div', 'm ' + (m.admin ? 'a' : 'me'));
       d.style.background = m.admin ? t[2] : t[1]; d.style.color = t[3];
@@ -559,12 +668,16 @@ function vcCheck(){if(vcStop&&(!vcCur||!document.documentElement.contains(vcCur)
       }
       if (m.mk && !m.deleted) {
         if (!m.media) { const ex = el('span', '', 'انتهت مدة حفظ الملف'); ex.style.fontStyle = 'italic'; ex.style.color = t[4]; d.appendChild(ex); }
-        else if (m.mk === 'voice') d.appendChild(vplayer(FILE + m.media, m.ms, m.id));
-        else { const im = el('img', 'im'); im.src = FILE + m.media; im.onclick = () => window.open(FILE + m.media, '_blank'); d.appendChild(im); }
+        else if (m.mk === 'voice') d.appendChild(vplayer(FILE + m.media, m.ms, m.id, m.admin ? { img: adminAvUrl, ch: adminName.charAt(0) } : { img: myAv ? FILE + myAv : '', ch: ((me && me.name) || '؟').charAt(0) }));
+        else if (m.mk === 'file') {
+          const fa = el('a', 'fpdf'); fa.href = FILE + m.media; fa.target = '_blank'; fa.rel = 'noopener';
+          fa.appendChild(el('b', '', 'PDF')); fa.appendChild(el('span', '', (m.mn || 'ملف').replace(/\.pdf$/i, ''))); d.appendChild(fa);
+        }
+        else { const im = el('img', 'im'); im.src = FILE + m.media; im.onclick = () => gallery([FILE + m.media], 0); d.appendChild(im); }
       } else {
         const x = el('span', '', text); if (m.deleted) { x.style.fontStyle = 'italic'; x.style.color = t[4]; } d.appendChild(x);
       }
-      const sm = el('small', '', (m.pinned ? '📌 ' : '') + (m.admin ? adminName + ' · ' : '') + when(m.at)); sm.style.color = t[4]; d.appendChild(sm);
+      const sm = el('small', '', (m.pinned ? '📌 ' : '') + (m.admin ? adminName + ' · ' : '') + (m.ed && !m.deleted ? 'معدّلة · ' : '') + when(m.at)); sm.style.color = t[4]; d.appendChild(sm);
       const rs = [m.ra, m.ru].filter(Boolean);
       if (rs.length) { d.appendChild(el('em', '', rs.join(' '))); d.classList.add('rx'); }
       if (!chatLegacy) hold(d, m);
@@ -615,19 +728,29 @@ function vcCheck(){if(vcStop&&(!vcCur||!document.documentElement.contains(vcCur)
     const up = await fetch(SUPABASE_URL + '/storage/v1/object/chat/' + path, {
       method: 'POST', headers: { 'apikey': ANON_KEY, 'Authorization': 'Bearer ' + ANON_KEY, 'Content-Type': mime }, body: blob,
     });
-    if (!up.ok) throw new Error(await up.text());
+    // السيرفر رفض (حد الملفات بالساعة للجوال أو للكل، أو المرفوع اللي ما انرسل)، مو النت: 403، أو 400 وفي الجسم
+    // 403/Unauthorized/row-level (نسخ Storage القديمة). غيرها (نوع ملف مرفوض مثلاً) خطأ عادي
+    if (!up.ok) {
+      const body = await up.text().catch(() => '');
+      if (up.status === 403 || (up.status === 400 && /403|Unauthorized|row-level/i.test(body))) throw new Error('limit');
+      throw new Error(body);
+    }
     return path;
   }
-  async function sendMedia(blob, ext, mime, kind, secs) {
+  // ترجع true لو انرسلت (عشان أكثر من صورة توقف عند أول فشل)؛ tag: «2/5»
+  async function sendMedia(blob, ext, mime, kind, secs, fname, tag) {
     const err = document.getElementById('cErr');
-    if (chatLegacy) { err.textContent = 'إرسال الملفات يحتاج تحديث من يوسف نت'; return; }
-    err.textContent = kind === 'voice' ? 'يرسل الرسالة الصوتية…' : 'يرسل الصورة…';
+    if (chatLegacy) { err.textContent = 'إرسال الملفات يحتاج تحديث من يوسف نت'; return false; }
+    err.textContent = (kind === 'voice' ? 'يرسل الرسالة الصوتية' : kind === 'file' ? 'يرسل الملف' : 'يرسل الصورة') + (tag ? ' ' + tag : '') + '…';
     try {
       const path = await putFile(blob, ext, mime);
-      const r = await rpc('chat_send_media', { p_device: dev, p_path: path, p_kind: kind, p_secs: secs || null, p_news: true, p_reply: replyTo ? replyTo.id : null });
-      if (!r.ok) { err.textContent = r.error === 'too_many' ? 'أرسلت كثير، انتظر شوي' : r.error === 'blocked' ? 'ما تقدر ترسل' : 'ما انرسلت، جرّب مرة ثانية'; return; }
-      err.textContent = ''; replyTo = null; showReply(); chatRev = null; loadChat();
-    } catch (e) { err.textContent = 'ما ارتفع الملف: تأكد إنك متصل بالنت وجرّب مرة ثانية'; }
+      const r = await rpc('chat_send_media', { p_device: dev, p_path: path, p_kind: kind, p_secs: secs || null, p_news: true, p_reply: replyTo ? replyTo.id : null, p_file: fname || null });
+      if (!r.ok) { err.textContent = r.error === 'too_many' ? 'أرسلت كثير، انتظر شوي' : r.error === 'blocked' ? 'ما تقدر ترسل' : 'ما انرسلت، جرّب مرة ثانية'; return false; }
+      err.textContent = ''; replyTo = null; showReply(); chatRev = null; loadChat(); return true;
+    } catch (e) {
+      err.textContent = e.message === 'limit' ? 'وصلت حد الصور والملفات: جرّب بعد شوي' : 'ما ارتفع الملف: تأكد إنك متصل بالنت وجرّب مرة ثانية';
+      return false;
+    }
   }
   // ---------- ملفك (update_v88): صورة عرض واسم يطلعون ليوسف نت ----------
   const cPf = document.getElementById('cPf'), pfFile = document.createElement('input');
@@ -672,17 +795,48 @@ function vcCheck(){if(vcStop&&(!vcCur||!document.documentElement.contains(vcCur)
   const cFile = document.getElementById('cFile'), cCamFile = document.getElementById('cCamFile');
   document.getElementById('cImg').onclick = () => { cFile.value = ''; cFile.click(); };
   document.getElementById('cCam').onclick = () => { cCamFile.value = ''; cCamFile.click(); };
+  // ملف واحد: صورة تتصغّر 1280، أو PDF زي ما هو (update_v98، إيصال حوالة مثلاً، 5 ميجا بالكثير)
+  // ترجع false بس لو السيرفر أو النت رفض (يوقف الباقي)؛ ملف كبير أو صورة خربانة تتخطّى
+  async function sendOne(f, tag) {
+    if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name || '')) {
+      if (f.size > 5242880) { document.getElementById('cErr').textContent = 'الملف أكبر من 5 ميجا'; return true; }
+      return sendMedia(f, 'pdf', 'application/pdf', 'file', null, f.name || '', tag);
+    }
+    const b = await new Promise((done) => {
+      const url = URL.createObjectURL(f), im = new Image();
+      im.onload = () => {
+        const k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        c.toBlob(done, 'image/jpeg', 0.75);
+      };
+      im.onerror = () => { URL.revokeObjectURL(url); done(null); };
+      im.src = url;
+    });
+    if (!b) { document.getElementById('cErr').textContent = 'الصورة ما تنقرا'; return true; }
+    return sendMedia(b, 'jpg', 'image/jpeg', 'image', null, null, tag);
+  }
+  // أكثر من صورة من الألبوم (10 بالكثير بالمرة: حد الملفات 20 بالساعة): وحدة ورا وحدة بالترتيب، فتطلع ألبوم
+  // طابور واحد: لو اختار ثاني وهو يرسل تنضاف ورا. يوقف عند أول رفض: الصورة اللي ترتفع وما تنرسل تنحسب
+  // «مرفوع وما انرسل» (5 باليوم للجهاز ثم يوقف رفعه 24 ساعة)، فما نكمّل نرفع على الفاضي
+  let sendQ = [], sendBusy = false, sendN = 0, sendDone = 0, sendCut = false;
+  async function runSendQ() {
+    sendBusy = true;
+    while (sendQ.length) {
+      sendDone++;
+      let ok = false;
+      try { ok = await sendOne(sendQ.shift(), sendN > 1 ? sendDone + '/' + sendN : ''); } catch (e) { /* sendMedia يكتب الخطأ */ }
+      if (ok === false) { sendQ = []; sendCut = false; break; }
+    }
+    if (sendCut) document.getElementById('cErr').textContent = '10 صور بالكثير بالمرة: انرسلت أول 10';
+    sendBusy = false; sendN = 0; sendDone = 0; sendCut = false;
+  }
   cFile.onchange = cCamFile.onchange = (ev) => {
-    const inp = ev.target, f = inp.files && inp.files[0]; if (!f) return;
-    const url = URL.createObjectURL(f), im = new Image();
-    im.onload = () => {
-      const k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas');
-      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
-      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-      c.toBlob((b) => { if (b) sendMedia(b, 'jpg', 'image/jpeg', 'image'); }, 'image/jpeg', 0.75);
-    };
-    im.onerror = () => { document.getElementById('cErr').textContent = 'الصورة ما تنقرا'; };
-    im.src = url;
+    const files = Array.from(ev.target.files || []);
+    if (!files.length) return;
+    sendQ.push(...files.slice(0, 10)); sendN += Math.min(files.length, 10);
+    if (files.length > 10) sendCut = true;
+    if (!sendBusy) runSendQ();
   };
   // التسجيل: المتصفح لازم يدعم MediaRecorder (الصفحة https)، دقيقتين بالكثير
   const canMic = !!(window.isSecureContext && navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
@@ -690,35 +844,95 @@ function vcCheck(){if(vcStop&&(!vcCur||!document.documentElement.contains(vcCur)
   const cSend = document.getElementById('cSend');
   const micToggle = () => { cMic.hidden = !canMic || cText.value.trim() !== ''; cSend.hidden = !cMic.hidden; };
   cText.addEventListener('input', micToggle); micToggle();
-  let mr = null, recT0 = 0, recTimer = null, recCancel = false;
-  function recUI(on) {
-    document.getElementById('cForm').style.display = on ? 'none' : 'flex'; cRec.style.display = on ? 'flex' : 'none';
+  // مثل الواتساب: اضغط على المايك وكلّم وفك = يرسل، اسحب لفوق = قفل (يكمّل بدون ضغط ومعه إيقاف مؤقت وحذف)،
+  // لجنب = إلغاء، وضغطة سريعة = قفل على طول. التسجيل يبدأ مع أول لمسة
+  const cHold = document.getElementById('cHold'), cLock = document.getElementById('cLock');
+  const cCam = document.getElementById('cCam'), cImgB = document.getElementById('cImg'), cRecP = document.getElementById('cRecP');
+  const PAUSE_SVG = cRecP.innerHTML, MIC_SVG = document.querySelector('#cRec .dot').innerHTML;
+  let mr = null, recTimer = null, recCancel = false, recMs = 0, recSince = 0, recPaused = false, recFinal = 0;
+  const recSecs = () => Math.round((recMs + (recPaused || !recSince ? 0 : Date.now() - recSince)) / 1000);
+  const fmtS = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  function recUI(mode) { // 'hold' | 'lock' | null
+    document.getElementById('cForm').style.display = mode === 'lock' ? 'none' : 'flex';
+    cRec.style.display = mode === 'lock' ? 'flex' : 'none';
+    cText.hidden = mode === 'hold'; cHold.hidden = mode !== 'hold'; cLock.hidden = mode !== 'hold';
+    cCam.hidden = cImgB.hidden = mode === 'hold';
+    cMic.classList.toggle('holding', mode === 'hold'); cLock.style.transform = '';
     clearInterval(recTimer);
-    if (on) recTimer = setInterval(() => {
-      const s = Math.round((Date.now() - recT0) / 1000);
-      document.getElementById('cRecT').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-      if (s >= 120) stopRec(false);
+    if (mode) recTimer = setInterval(() => {
+      const t = fmtS(recSecs());
+      document.getElementById('cRecT').textContent = t; document.getElementById('cHoldT').textContent = t;
+      if (recSecs() >= 120) stopRec(false);
     }, 250);
   }
-  function stopRec(cancel) { if (!mr) return; recCancel = cancel; try { mr.stop(); } catch (e) {} mr = null; }
-  cMic.onclick = async () => {
+  function stopRec(cancel) {
+    if (!mr) { recUI(null); return; }
+    recCancel = cancel; recFinal = recSecs();
+    try { mr.stop(); } catch (e) {}
+    mr = null;
+  }
+  async function startRec() {
     let st;
     try { st = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-    catch (e) { document.getElementById('cErr').textContent = 'اسمح للمتصفح يستخدم المايك'; return; }
+    catch (e) { document.getElementById('cErr').textContent = 'اسمح للمتصفح يستخدم المايك'; return false; }
+    // صوت شغّال وقت التسجيل يتسجّل معه
+    if (vcStop) { vcStop(); vcStop = null; }
     const mt = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'].find((t) => MediaRecorder.isTypeSupported?.(t)) || '';
     const chunks = [];
     try { mr = new MediaRecorder(st, mt ? { mimeType: mt, audioBitsPerSecond: 32000 } : undefined); } catch (e) { mr = new MediaRecorder(st); }
     const rec = mr; recCancel = false;
     rec.ondataavailable = (e) => { if (e.data?.size) chunks.push(e.data); };
     rec.onstop = () => {
-      st.getTracks().forEach((t) => t.stop()); recUI(false);
-      const secs = Math.round((Date.now() - recT0) / 1000);
-      if (recCancel || secs < 1) return;
+      st.getTracks().forEach((t) => t.stop()); recUI(null);
+      if (recCancel || recFinal < 1) return;
       const type = (rec.mimeType || mt || 'audio/webm').split(';')[0];
       const ext = type === 'audio/mp4' ? 'm4a' : type === 'audio/ogg' ? 'ogg' : 'webm';
-      sendMedia(new Blob(chunks, { type }), ext, type, 'voice', Math.min(secs, 120));
+      sendMedia(new Blob(chunks, { type }), ext, type, 'voice', Math.min(recFinal, 120));
     };
-    rec.start(); recT0 = Date.now(); recUI(true);
+    rec.start(); recMs = 0; recSince = Date.now(); recPaused = false;
+    cRecP.innerHTML = PAUSE_SVG; document.getElementById('cRecH').textContent = 'يسجّل…';
+    return true;
+  }
+  const lockRec = () => { if (mr) recUI('lock'); };
+  let micHold = null;
+  cMic.addEventListener('pointerdown', async (e) => {
+    if (mr) return;
+    e.preventDefault();
+    try { cMic.setPointerCapture(e.pointerId); } catch (err) {}
+    const h = micHold = { x: e.clientX, y: e.clientY, done: false, released: false, long: false, started: false };
+    h.timer = setTimeout(() => { h.long = true; }, 350);
+    recUI('hold');
+    if (!(await startRec())) { h.done = true; recUI(null); return; }
+    h.started = true;
+    // فك قبل ما يبدأ (أول مرة يسأل عن المايك): يكمّل مقفول
+    if (h.released && !h.done) { h.done = true; lockRec(); }
+  });
+  cMic.addEventListener('pointermove', (e) => {
+    const h = micHold; if (!h || h.done) return;
+    const dx = e.clientX - h.x, dy = e.clientY - h.y;
+    cLock.style.transform = `translateY(${Math.max(-40, Math.min(0, dy / 2))}px)`;
+    if (!h.started) return;
+    if (dy < -70) { h.done = true; lockRec(); }
+    else if (Math.abs(dx) > 110) { h.done = true; stopRec(true); }
+  });
+  cMic.addEventListener('pointerup', () => {
+    const h = micHold; if (!h) return;
+    h.released = true; clearTimeout(h.timer);
+    if (h.done || !h.started) return;
+    h.done = true;
+    if (h.long) stopRec(false); else lockRec();
+  });
+  cMic.addEventListener('pointercancel', () => {
+    const h = micHold; if (!h) return;
+    h.released = true; clearTimeout(h.timer);
+    if (h.started && !h.done) { h.done = true; stopRec(true); }
+  });
+  cRecP.onclick = () => {
+    if (!mr) return;
+    try {
+      if (recPaused) { mr.resume(); recSince = Date.now(); recPaused = false; cRecP.innerHTML = PAUSE_SVG; document.getElementById('cRecH').textContent = 'يسجّل…'; }
+      else { mr.pause(); recMs += Date.now() - recSince; recPaused = true; cRecP.innerHTML = MIC_SVG; document.getElementById('cRecH').textContent = 'متوقف · اضغط 🎤 وكمّل'; }
+    } catch (e) {}
   };
   document.getElementById('cRecX').onclick = () => stopRec(true);
   document.getElementById('cRecS').onclick = () => stopRec(false);
