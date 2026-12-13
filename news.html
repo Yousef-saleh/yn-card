@@ -355,11 +355,12 @@
       w.appendChild(el('div', 'wsum', c.total ? '🎉 ' + c.total + (c.total === 1 ? ' عضو بارك لك' : c.total <= 10 ? ' أعضاء باركوا لك' : ' عضو باركوا لك')
         + (nm.length ? ': ' + nm.join('، ') + (c.total > nm.length ? ' وغيرهم' : '') : '') : 'مبروك! لما يباركون لك تطلع أسماؤهم هنا'));
       // احتفال أول ما يفتح، ومع كل تبريكات جديدة
+      // seen = عدد التبريكات آخر مرة شافها (-1 = أول مرة)؛ كان يحفظ 1 لو ما فيه تبريكات فأول تبريكة ما تحتفل
       const k = 'yn-cheer-seen-' + p.id + '-' + i;
-      let seen = 0; try { seen = +localStorage.getItem(k) || 0; } catch (e) {}
-      if (c.total > seen || !seen) {
+      let seen = -1; try { const v = localStorage.getItem(k); if (v !== null && v !== '') seen = +v; } catch (e) {}
+      if (c.total > seen) {
         setTimeout(() => burst(w, '🎉', 22), 400);
-        try { localStorage.setItem(k, String(Math.max(c.total, 1))); } catch (e) {}
+        try { localStorage.setItem(k, String(c.total)); } catch (e) {}
       }
     }
     const row = el('div', 'chs');
@@ -394,7 +395,17 @@
   }
 
   function drawBox(p, d) {
-    if (p.my_card) return freeBox(p);
+    // الفائز (أو اللي أخذ كرت باقي) يشوف كرته، وتحته الفائزين وتبريكاتهم (update_v102؛ كان كرته بس فما يشوف من بارك له)
+    if (p.my_card) {
+      if (!d.drawn || !d.winners.length || !d.cheers) return freeBox(p);
+      const wrap = el('div');
+      wrap.appendChild(freeBox(p));
+      const box = el('div', 'free draw');
+      box.appendChild(el('div', 'big', '🎉 الفائزين'));
+      d.winners.forEach((n, i) => box.appendChild(winnerEl(p, d, i)));
+      wrap.appendChild(box);
+      return wrap;
+    }
     const box = el('div', 'free draw');
     if (d.drawn) {
       box.appendChild(el('div', 'big', '🎉 انسحب السحب'));
