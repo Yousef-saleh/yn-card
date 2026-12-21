@@ -351,9 +351,11 @@
   .free .wsum { font-size: 13px; color: #FFF8E1; margin-top: 4px; opacity: 1; }
   .free .wr > .muted { margin-top: 4px; font-size: 12.5px; }
   .free b.bump { animation: ynBump .45s ease; display: inline-block; }
+  .free .ents.bump { animation: ynBumpS .5s ease; }
   @keyframes ynBump { 40% { transform: scale(1.6); } }
+  @keyframes ynBumpS { 40% { transform: scale(1.15); } }
   @media (prefers-reduced-motion: reduce) {
-    .post, .free .wr.me::after, .sk i, .free b.bump { animation: none; }
+    .post, .free .wr.me::after, .sk i, .free b.bump, .free .ents.bump { animation: none; }
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .free .bar { background: rgba(255,255,255,.16); }
@@ -592,6 +594,34 @@
     cdReload = setTimeout(checkDrawn, 60000);
   }
   let watching = null; // السحوبات اللي طالب فيها تذكير (من السيرفر، news_my_watch)
+  const entsText = (n) => '👥 ' + n + (n === 1 ? ' مشترك' : ' مشتركين');
+  // عدد المشتركين يتحدّث لحاله (بطلب يوسف: كان لازم يحدّث الصفحة): كل 15 ثانية والصفحة ظاهرة وفيه سحب ما صار،
+  // نسأل عن السحوبات بس ونبدّل الرقم مكانه (بدون ما تنرسم الصفحة وتضيع مكانك)، ولو انسحب ترجع تنرسم بالنتيجة
+  // كل 15 ثانية لو فيه سحب خلال ساعة، وإلا كل دقيقة (مراجعة: مئات الزباين فاتحين القناة = طلبات كثير على السيرفر)
+  let liveBusy = false, liveTick = 0;
+  async function liveDraws(force) {
+    const open = Object.values(draws).filter((d) => !d.drawn);
+    if (liveBusy || document.hidden || !open.length) return;
+    liveTick++;
+    const soon = open.some((d) => new Date(d.draw_at).getTime() - Date.now() < 3600e3);
+    if (!force && !soon && liveTick % 4 !== 0) return;
+    liveBusy = true;
+    try {
+      const info = await rpc('news_draw_info', { p_device: dev });
+      if (info.some((d) => draws[d.id] && !draws[d.id].drawn && d.drawn)) { load(); return; }
+      for (const d of info) {
+        const old = draws[d.id];
+        if (!old || old.drawn || d.entries === old.entries) continue;
+        old.entries = d.entries;
+        document.querySelectorAll('.ents[data-post="' + d.id + '"]').forEach((e) => {
+          e.textContent = entsText(d.entries);
+          e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump');
+        });
+      }
+    } catch (e) {} finally { liveBusy = false; }
+  }
+  setInterval(liveDraws, 15000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) liveDraws(true); });
 
   function freeBox(p) {
     const box = el('div', 'free');
@@ -751,7 +781,7 @@
     box.appendChild(el('div', 'big', '🎟️ سحب على ' + p.free_total + (p.free_total === 1 ? ' كرت مجاني' : ' كروت مجانية')));
     const cd = el('div', 'cd'); cd.dataset.at = d.draw_at; cdFill(cd); box.appendChild(cd);
     box.appendChild(el('div', 'muted', 'السحب: ' + when(d.draw_at)));
-    box.appendChild(el('div', 'ents', '👥 ' + d.entries + (d.entries === 1 ? ' مشترك' : ' مشتركين')));
+    const ents = el('div', 'ents', entsText(d.entries)); ents.dataset.post = p.id; box.appendChild(ents);
     const note = el('div', 'muted');
     const b = el('button', '', d.entered ? '✅ أنت مشترك في السحب' : 'اشترك في السحب');
     b.type = 'button'; b.disabled = d.entered;
