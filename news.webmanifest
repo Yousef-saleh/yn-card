@@ -1,7 +1,6 @@
 {
   "name": "قناة يوسف نت",
   "short_name": "يوسف نت",
-  "start_url": "news.html",
   "display": "standalone",
   "dir": "rtl",
   "lang": "ar",

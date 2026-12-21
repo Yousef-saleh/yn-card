@@ -185,19 +185,232 @@
   .join .leave { background: transparent; color: var(--muted); padding: 4px; font-size: 13px; font-weight: 600; width: auto; margin: 0; }
   .tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--navy); background: var(--sky); border-radius: 999px; padding: 1px 10px; }
   [hidden] { display: none !important; }
+  /* إجبار الأعضاء على الإشعارات (بطلب يوسف: نص الأعضاء ما فعّلوها) */
+  #pgate { position: fixed; inset: 0; z-index: 50; background: rgba(7, 52, 73, .96); color: #fff; overflow-y: auto;
+           display: flex; align-items: center; justify-content: center; padding: 24px 18px; }
+  #pgate .box { max-width: 420px; width: 100%; text-align: center; }
+  #pgate .ic { font-size: 54px; line-height: 1; animation: ynPulse 1.6s ease-in-out infinite; }
+  #pgate h2 { margin: 14px 0 8px; font-size: 21px; }
+  #pgate p { margin: 0 0 12px; font-size: 15px; line-height: 1.8; color: #DCEFF8; }
+  #pgate ol { text-align: right; margin: 0 0 14px; padding-right: 22px; font-size: 15px; line-height: 2; color: #fff; }
+  #pgate button { width: 100%; border: 0; border-radius: 12px; padding: 13px; font: inherit; font-size: 16px; font-weight: 700;
+                  background: #5BC2EE; color: #073449; margin-top: 8px; cursor: pointer; }
+  #pgate button.sec { background: transparent; color: #C9E6F5; border: 1px solid rgba(255,255,255,.35); font-weight: 400; font-size: 14px; }
+  #pgate .bad { color: #FFCDD2; font-size: 14px; min-height: 20px; }
+
+  /* ===== التصميم الجديد (بطلب يوسف: «أكثر احترافية وديزاين، والتبريكات برضو») =====
+     رأس بتدرّج يصغر مع السحب، بطاقة لكل خبر مثل القنوات (الشعار والوقت وشارة النوع)، تذكرة الكرت المجاني بشريط الباقي
+     ونسخ الرقم، سحب بنفسجي بعدّ تنازلي، وبطاقات الفائزين بترتيب وصورة حرف وتبريكات أوضح. */
+  :root { --grad: linear-gradient(135deg, #073449 0%, #0B4F6C 55%, #1C7FA6 100%);
+          --draw: linear-gradient(135deg, #24135E 0%, #4527A0 50%, #7C4DFF 100%);
+          --gold: #FFC107; --r: 20px;
+          --shadow: 0 1px 2px rgba(7,52,73,.06), 0 10px 28px rgba(7,52,73,.09); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 28px rgba(0,0,0,.3); }
+  }
+  header { background: var(--grad); text-align: right; padding: 18px 16px 16px; border-radius: 0 0 26px 26px;
+           box-shadow: 0 8px 24px rgba(7,52,73,.28); transition: padding .25s ease, border-radius .25s ease; }
+  header .hd { max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+  header .lg { flex: none; width: 50px; height: 50px; border-radius: 16px; background: rgba(255,255,255,.14);
+               box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); display: flex; align-items: center; justify-content: center;
+               transition: width .25s, height .25s; }
+  header .lg svg { width: 30px; height: 30px; }
+  header .ht { flex: 1; min-width: 0; }
+  header h1 { display: flex; align-items: center; gap: 6px; font-size: 20px; letter-spacing: -.2px; }
+  header h1 svg { width: 18px; height: 18px; flex: none; }
+  header p { margin-top: 3px; }
+  header .stats { max-width: 560px; margin: 12px auto 0; display: flex; gap: 6px; flex-wrap: wrap; }
+  header .stats:empty { display: none; }
+  header .st { font-size: 12px; font-weight: 600; color: #E3F4FC; background: rgba(255,255,255,.13); border-radius: 999px; padding: 4px 11px; }
+  header .home { margin: 10px auto 0; display: table; }
+  header.sm { padding: 10px 16px; border-radius: 0 0 18px 18px; }
+  header.sm p, header.sm .stats, header.sm .home { display: none; }
+  header.sm .lg { width: 38px; height: 38px; border-radius: 12px; }
+  header.sm .lg svg { width: 22px; height: 22px; }
+  main { padding-top: 16px; }
+
+  .join, .post, .bell, .chat { border-radius: var(--r); box-shadow: var(--shadow); }
+  .join, .post { border: 1px solid var(--line); }
+  .join { padding: 16px; }
+  .join h3 { font-size: 17px; display: flex; align-items: center; gap: 8px; }
+  .join .perks { list-style: none; margin: 8px 0 2px; padding: 0; display: grid; gap: 6px; }
+  .join .perks li { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink); }
+  .join .perks li span { flex: none; width: 28px; height: 28px; border-radius: 9px; background: rgba(91,194,238,.16);
+                         display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .join input { border-radius: 12px; background: var(--bg); border: 1px solid var(--line); color: var(--ink); }
+  .join input:focus { outline: none; border-color: var(--sky); box-shadow: 0 0 0 3px rgba(91,194,238,.25); }
+  .join #jBtn, .join #eSave { background: var(--grad); border-radius: 14px; box-shadow: 0 6px 16px rgba(7,52,73,.25); }
+  .join .tag { background: linear-gradient(135deg, #5BC2EE, #8FD8F5); }
+  .bell { border: 0; background: linear-gradient(135deg, rgba(91,194,238,.18), rgba(91,194,238,.06)); padding: 12px 14px; }
+  .bell::before { content: '🔔'; flex: none; width: 38px; height: 38px; border-radius: 12px; background: var(--card);
+                  display: flex; align-items: center; justify-content: center; font-size: 19px; box-shadow: var(--shadow); }
+  .bell button { border-radius: 12px; background: var(--grad); }
+
+  .post { animation: ynIn .4s ease both; }
+  .post:nth-child(2) { animation-delay: .05s; } .post:nth-child(3) { animation-delay: .1s; }
+  @keyframes ynIn { from { opacity: 0; transform: translateY(10px); } }
+  .post .ph { display: flex; align-items: center; gap: 10px; padding: 14px 16px 0; }
+  .post .ph .av { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--grad);
+                  display: flex; align-items: center; justify-content: center; }
+  .post .ph .av svg { width: 22px; height: 22px; }
+  .post .ph .who { min-width: 0; }
+  .post .ph .who b { display: flex; align-items: center; gap: 4px; font-size: 14.5px; }
+  .post .ph .who b svg { width: 15px; height: 15px; }
+  .post .ph .who small { display: block; color: var(--muted); font-size: 12px; margin-top: 1px; }
+  .post .ph .bdg { margin-inline-start: auto; flex: none; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+                   background: rgba(91,194,238,.16); color: var(--navy); }
+  .post .ph .bdg.new { background: #E53935; color: #fff; }
+  .post .ph .bdg.draw { background: rgba(124,77,255,.15); color: #5B3CC4; }
+  .post .ph .bdg.free { background: rgba(31,107,58,.13); color: var(--ok); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .post .ph .bdg { color: var(--sky); }
+    :root:not([data-theme="light"]) .post .ph .bdg.draw { color: #B39DFF; }
+    :root:not([data-theme="light"]) .post .ph .bdg.free { color: #7ED69B; }
+    :root:not([data-theme="light"]) .post .ph .bdg.new { color: #fff; }
+  }
+  .post > img { margin-top: 12px; max-height: 420px; }
+  .pb { padding: 12px 16px 14px; }
+  .pb h2 { font-size: 18.5px; line-height: 1.5; letter-spacing: -.2px; }
+  .pb .body { font-size: 15px; }
+  .pb .body.clamp { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+  .pb .more { background: none; color: var(--sky); padding: 2px 0; font-size: 14px; }
+  .meta { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+  button.like, button.share { border-radius: 999px; padding: 6px 14px; background: transparent; color: var(--muted);
+                              border: 1px solid var(--line); font-weight: 600; transition: transform .12s; }
+  button.like:active, button.share:active { transform: scale(.94); }
+  button.like.on { background: rgba(180,67,47,.08); }
+  .empty { background: var(--card); border-radius: var(--r); border: 1px dashed var(--line); }
+  .empty .ei { font-size: 42px; display: block; margin-bottom: 6px; }
+  .sk { background: var(--card); border-radius: var(--r); border: 1px solid var(--line); padding: 16px; margin-bottom: 14px; }
+  .sk i { display: block; height: 12px; border-radius: 6px; margin: 10px 0; background: linear-gradient(90deg, var(--line) 25%, rgba(91,194,238,.15) 50%, var(--line) 75%);
+          background-size: 200% 100%; animation: ynSk 1.2s linear infinite; }
+  .sk i.im { height: 150px; border-radius: 14px; }
+  @keyframes ynSk { to { background-position: -200% 0; } }
+
+  /* الكرت المجاني: تذكرة */
+  .free { border: 0; border-radius: 18px; padding: 14px; text-align: right;
+          background: linear-gradient(135deg, rgba(91,194,238,.16), rgba(31,107,58,.10)); }
+  .free .fh { display: flex; align-items: center; gap: 10px; }
+  .free .fh .fi { flex: none; width: 42px; height: 42px; border-radius: 13px; background: var(--card); box-shadow: var(--shadow);
+                  display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .free .fh b { display: block; font-size: 16px; }
+  .free .fh small { display: block; color: var(--muted); font-size: 12.5px; }
+  .free .bar { height: 8px; border-radius: 99px; background: rgba(7,52,73,.1); overflow: hidden; margin: 12px 0 2px; }
+  .free .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #5BC2EE, #2E9E5B); transition: width .6s ease; }
+  .free button { border-radius: 14px; background: var(--grad); box-shadow: 0 6px 16px rgba(7,52,73,.22); }
+  .free button:disabled { box-shadow: none; opacity: .55; }
+  .free.tk { position: relative; text-align: center; background: linear-gradient(135deg, #0B4F6C, #1C7FA6); color: #fff; overflow: hidden; }
+  .free.tk::before, .free.tk::after { content: ''; position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px;
+                                      border-radius: 50%; background: var(--card); }
+  .free.tk::before { right: -11px; } .free.tk::after { left: -11px; }
+  .free.tk .ok { color: #B9F6CA; font-weight: 700; }
+  .free.tk .muted { color: rgba(255,255,255,.8); }
+  .free.tk .code { background: rgba(255,255,255,.12); border: 2px dashed rgba(255,255,255,.55); border-radius: 12px; padding: 8px 10px; margin: 10px 0 6px;
+                   font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .free.tk button.cp { width: auto; margin: 0 auto 6px; display: inline-flex; padding: 6px 16px; font-size: 14px; background: #fff; color: #0B4F6C; box-shadow: none; }
+
+  /* السحب: بنفسجي بعدّ تنازلي */
+  .free.draw { background: var(--draw); color: #fff; text-align: center; box-shadow: 0 10px 26px rgba(69,39,160,.3); }
+  .free.draw .muted { color: rgba(255,255,255,.82); }
+  .free.draw .bad { color: #FFCDD2; }
+  .free.draw .big { font-size: 19px; }
+  .free.draw > button { background: #fff; color: #4527A0; box-shadow: 0 6px 16px rgba(0,0,0,.2); }
+  .free.draw > button:disabled { background: rgba(255,255,255,.2); color: #fff; opacity: 1; }
+  .free .cd { display: flex; justify-content: center; gap: 8px; margin: 12px 0 8px; direction: ltr; }
+  .free .cd span { min-width: 58px; padding: 8px 4px 6px; border-radius: 14px; background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+  .free .cd b { display: block; font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .free .cd small { font-size: 11px; opacity: .8; }
+  .free .cd.now { font-size: 16px; font-weight: 700; }
+  .free .ents { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; background: rgba(255,255,255,.14); border-radius: 999px; padding: 3px 12px; }
+
+  /* الفائزين والتبريكات */
+  .free .wr { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 10px; align-items: center; text-align: right;
+              margin-top: 10px; padding: 12px; border-radius: 16px; background: rgba(255,255,255,.1);
+              box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); position: relative; overflow: hidden; }
+  .free .wr .wa { grid-row: span 2; position: relative; width: 46px; height: 46px; border-radius: 50%;
+                  background: linear-gradient(135deg, #FFE082, #FFB300); color: #4E3500; font-weight: 800; font-size: 20px;
+                  display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,.2); }
+  .free .wr .wa i { position: absolute; bottom: -3px; left: -3px; min-width: 20px; height: 20px; border-radius: 10px; padding: 0 4px;
+                    background: #fff; color: #4527A0; font-style: normal; font-size: 11px; font-weight: 800; line-height: 20px; text-align: center; }
+  .free .wn { color: #fff; font-size: 16px; }
+  .free .wr .wt { font-size: 12px; color: rgba(255,255,255,.78); }
+  .free .wr .tot { grid-row: span 2; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.16); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+  .free .wr .chs, .free .wr .wsum, .free .wr > .muted, .free .wr > .bad { grid-column: 1 / -1; }
+  .free .wr .chs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+  .free button.ch { min-height: 40px; padding: 6px 4px; justify-content: center; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff;
+                    border: 1.5px solid rgba(255,255,255,.12); box-shadow: none; }
+  .free button.ch b { font-size: 13.5px; }
+  .free button.ch.on { background: var(--gold); color: #4E3500; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255,193,7,.3); }
+  .free button.ch:disabled { opacity: .55; }
+  .free .wr.me { background: linear-gradient(135deg, rgba(255,213,79,.38), rgba(255,255,255,.1)); box-shadow: inset 0 0 0 2px #FFD54F; }
+  .free .wr.me .wn { color: #FFE082; }
+  .free .wr.me::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+                        background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%);
+                        background-size: 250% 100%; animation: ynShine 3.2s ease-in-out infinite; }
+  @keyframes ynShine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+  .free .wsum { font-size: 13px; color: #FFF8E1; margin-top: 4px; opacity: 1; }
+  .free .wr > .muted { margin-top: 4px; font-size: 12.5px; }
+  .free b.bump { animation: ynBump .45s ease; display: inline-block; }
+  @keyframes ynBump { 40% { transform: scale(1.6); } }
+  @media (prefers-reduced-motion: reduce) {
+    .post, .free .wr.me::after, .sk i, .free b.bump { animation: none; }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .free .bar { background: rgba(255,255,255,.16); }
+    :root:not([data-theme="light"]) .free .bar i { background: linear-gradient(90deg, #7FD3F5, #4CD07D); }
+  }
+  /* ذكّرني بالسحب */
+  .free.draw button.watch { width: auto; display: inline-flex; margin: 8px auto 0; padding: 7px 16px; font-size: 14px; border-radius: 999px;
+                            background: rgba(255,255,255,.14); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+  .free.draw button.watch.on { background: rgba(185,246,202,.2); color: #B9F6CA; }
+  /* كروتي */
+  header .mycb { flex: none; width: auto; padding: 8px 12px; border-radius: 14px; font-size: 13px; background: rgba(255,255,255,.14);
+                 box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); color: #fff; }
+  header.sm .mycb { padding: 6px 10px; }
+  #myc { position: fixed; inset: 0; z-index: 60; background: rgba(4,20,28,.55); display: flex; align-items: flex-end; justify-content: center; }
+  #myc[hidden] { display: none; }
+  #myc .sheet { width: 100%; max-width: 560px; max-height: 82vh; overflow-y: auto; background: var(--bg); color: var(--ink);
+                border-radius: 24px 24px 0 0; padding: 10px 16px 24px; box-shadow: 0 -10px 30px rgba(0,0,0,.3); animation: ynUp .25s ease; }
+  @keyframes ynUp { from { transform: translateY(40px); opacity: .4; } }
+  #myc .grip { width: 44px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 10px; }
+  #myc h3 { margin: 0 0 4px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+  #myc h3 button { margin-inline-start: auto; background: none; color: var(--muted); font-size: 24px; padding: 0 6px; }
+  #myc .mc { position: relative; margin-top: 10px; padding: 12px 14px; border-radius: 16px; background: linear-gradient(135deg, #0B4F6C, #1C7FA6);
+             color: #fff; overflow: hidden; }
+  #myc .mc::before, #myc .mc::after { content: ''; position: absolute; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--bg); }
+  #myc .mc::before { right: -9px; } #myc .mc::after { left: -9px; }
+  #myc .mc .t { font-size: 13px; opacity: .85; display: flex; gap: 6px; }
+  #myc .mc .t span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #myc .mc .r { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  #myc .mc .code { flex: 1; direction: ltr; text-align: center; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 22px; font-weight: 700;
+                   letter-spacing: 1px; background: rgba(255,255,255,.12); border: 2px dashed rgba(255,255,255,.5); border-radius: 10px; padding: 4px 8px; word-break: break-all; }
+  #myc .mc button { flex: none; background: #fff; color: #0B4F6C; padding: 6px 12px; border-radius: 999px; font-size: 13px; }
+  #myc .mc small { display: block; margin-top: 4px; font-size: 12px; opacity: .85; }
+  #myc .mc.draw { background: var(--draw); } #myc .mc.gift { background: linear-gradient(135deg, #B26A00, #F5A623); }
 </style>
 </head>
 <body>
-<header>
-  <h1>قناة يوسف نت</h1>
-  <p>العروض والكروت المجانية وأخبار الشبكة</p>
+<header id="hdr">
+  <div class="hd">
+    <span class="lg"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 21a1.6 1.6 0 1 0 0-3.2A1.6 1.6 0 0 0 12 21zm-4.2-4.6 1.4 1.4a4 4 0 0 1 5.6 0l1.4-1.4a6 6 0 0 0-8.4 0zM5 13.6 6.4 15a8 8 0 0 1 11.2 0l1.4-1.4a10 10 0 0 0-14 0zm-2.8-2.8 1.4 1.4a12 12 0 0 1 16.8 0l1.4-1.4a14 14 0 0 0-19.6 0z"/></svg></span>
+    <div class="ht">
+      <h1>قناة يوسف نت <svg viewBox="0 0 24 24"><path fill="#5BC2EE" d="m23 12-2.4-2.8.3-3.7-3.6-.8-1.9-3.2L12 3 8.6 1.5 6.7 4.7l-3.6.8.3 3.7L1 12l2.4 2.8-.3 3.7 3.6.8 1.9 3.2L12 21l3.4 1.5 1.9-3.2 3.6-.8-.3-3.7L23 12zm-12.9 4.7-3.8-3.8 1.4-1.4 2.4 2.4 6-6 1.4 1.4-7.4 7.4z"/></svg></h1>
+      <p>العروض والكروت المجانية وأخبار الشبكة</p>
+    </div>
+    <button class="mycb" id="myBtn" type="button">🎁 كروتي</button>
+  </div>
+  <div class="stats" id="hStats"></div>
   <a class="home" id="home" hidden>🏠 صفحة حسابي في الشبكة</a>
 </header>
 <main>
   <div class="join" id="join" hidden>
     <div id="joinForm">
-      <h3>انضم لقناة يوسف نت</h3>
-      <div class="muted">العضو يوصله كل عرض، وفيه كروت مجانية للأعضاء بس، ولو فعّلت الإشعارات ننبّهك قبل ما يخلص كرتك</div>
+      <h3>✨ انضم لقناة يوسف نت</h3>
+      <ul class="perks">
+        <li><span>🎁</span>كروت مجانية للأعضاء بس</li>
+        <li><span>🎟️</span>سحوبات على كروت كل فترة</li>
+        <li><span>⏰</span>تنبيه قبل ما يخلص كرتك (مع الإشعارات)</li>
+      </ul>
       <input id="jName" maxlength="40" placeholder="اسمك" autocomplete="name">
       <input id="jPhone" maxlength="16" inputmode="tel" placeholder="رقم جوالك (اختياري)" autocomplete="tel" dir="ltr">
       <div class="bad" id="jErr"></div>
@@ -205,7 +418,16 @@
     </div>
     <div id="joined" hidden style="display:flex;align-items:center;gap:8px">
       <div style="flex:1"><span class="tag">عضو</span> <b id="jHello"></b></div>
-      <button class="leave" id="jLeave" type="button">خروج من القناة</button>
+      <button class="leave" id="jMore" type="button" aria-label="المزيد" style="font-size:20px;padding:0 10px">⋮</button>
+    </div>
+    <!-- تعديل الاسم والرقم (بطلب يوسف: كانوا يطلعون ويرجعون ينضمون عشان يغيّرونه) -->
+    <div id="jEdit" hidden>
+      <h3>تعديل اسمي ورقمي</h3>
+      <input id="eName" maxlength="40" placeholder="اسمك" autocomplete="name">
+      <input id="ePhone" maxlength="16" inputmode="tel" placeholder="رقم جوالك (اختياري)" autocomplete="tel" dir="ltr">
+      <div class="bad" id="eErr"></div>
+      <button id="eSave" type="button">حفظ</button>
+      <button class="leave" id="eCancel" type="button" style="width:100%;margin-top:6px">إلغاء</button>
     </div>
   </div>
   <div class="chat" id="chat" hidden>
@@ -223,8 +445,25 @@
     <p id="bellText">فعّل الإشعارات عشان يوصلك كل عرض وكرت مجاني أول بأول، وتنبيه قبل ما يخلص كرتك (للأعضاء)</p>
     <button id="bellBtn" type="button">🔔 فعّل</button>
   </div>
-  <div id="list"><div class="empty">جاري التحميل…</div></div>
+  <div id="list"><div class="sk"><i style="width:40%"></i><i class="im"></i><i></i><i style="width:70%"></i></div><div class="sk"><i style="width:30%"></i><i></i><i style="width:60%"></i></div></div>
 </main>
+<div id="myc" hidden role="dialog" aria-modal="true"><div class="sheet"><div class="grip"></div>
+  <h3>🎁 كروتي المجانية <button type="button" id="mycX" aria-label="إغلاق">&times;</button></h3>
+  <div class="muted">كل الكروت اللي أخذتها من القناة على هالجوال</div>
+  <div id="mycList"></div>
+</div></div>
+<div id="pgate" hidden role="dialog" aria-modal="true">
+  <div class="box">
+    <div class="ic">🔔</div>
+    <h2 id="pgT">فعّل الإشعارات عشان تكمّل</h2>
+    <p id="pgP"></p>
+    <ol id="pgSteps" hidden></ol>
+    <div class="bad" id="pgErr"></div>
+    <button id="pgBtn" type="button">🔔 فعّل الإشعارات</button>
+    <button id="pgCopy" class="sec" type="button" hidden>نسخ رابط القناة</button>
+    <button id="pgLeave" class="sec" type="button">ما أبغى، اطلعني من القناة</button>
+  </div>
+</div>
 <script>
 (function () {
   const SUPABASE_URL = 'https://aknkwzcgaenbmekmzwwj.supabase.co';
@@ -240,13 +479,28 @@
   if (/^http:\/\/(\d{1,3}\.){3}\d{1,3}\/$/.test(home)) ls('yn-news-home', home); else home = ls('yn-news-home') || '';
   if (/^http:\/\/(\d{1,3}\.){3}\d{1,3}\/$/.test(home)) { const h = document.getElementById('home'); h.href = home; h.hidden = false; }
   let dev = ls('yn-news-dev');
-  if (!dev || !/^[A-Za-z0-9_-]{16,64}$/.test(dev)) {
-    dev = ''; const c = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  if (dev && !/^[A-Za-z0-9_-]{16,64}$/.test(dev)) dev = '';
+  function newDev() {
+    let d = ''; const c = 'abcdefghijklmnopqrstuvwxyz0123456789';
     // عشوائي آمن (update_v90): رقم الجوال هو اللي يحمي رسايل العضو وكروته
     const r = new Uint8Array(24); try { crypto.getRandomValues(r); } catch (e) { for (let i = 0; i < 24; i++) r[i] = Math.floor(Math.random() * 256); }
-    for (let i = 0; i < 24; i++) dev += c.charAt(r[i] % 36);
-    ls('yn-news-dev', dev);
+    for (let i = 0; i < 24; i++) d += c.charAt(r[i] % 36);
+    return d;
   }
+  // الآيفون: القناة من الشاشة الرئيسية لها تخزين لحالها (مو نفس سفاري)، فالرابط اللي انضاف فيه رمز مرة وحدة
+  // (`link=`، من شاشة الإشعارات `iosLink`، update_v121) ينبدّل برقم الجهاز عشان يبقى نفس العضو؛ ينقرا بس لو ما فيه
+  // رقم محفوظ، والرمز ينشال من الرابط بعدها. (رقم الجهاز نفسه ما ينحط في الرابط: اللي ينشارك معه يصير نفس العضو)
+  const qLink = q.get('link') || '';
+  let devReady = Promise.resolve();
+  if (!dev && /^[0-9a-f]{64}$/.test(qLink)) {
+    devReady = (async () => {
+      let d = null;
+      try { d = await rpc('news_dev_claim', { p_code: qLink }); } catch (e) {}
+      dev = typeof d === 'string' && /^[A-Za-z0-9_-]{16,64}$/.test(d) ? d : newDev();
+      ls('yn-news-dev', dev);
+      try { const u = new URL(location.href); u.searchParams.delete('link'); history.replaceState(null, '', u.toString()); } catch (e) {}
+    })();
+  } else if (!dev) { dev = newDev(); ls('yn-news-dev', dev); }
   let me = null; // عضو القناة (news_me)
   // ملف المدير (update_v96): اسمه وصورته في رأس الرسائل وعلى ردوده؛ قبل v96 يبقى "يوسف نت"
   // v97: السطر تحت اسمه و"متصل الحين" (تطبيقه مفتوح)، يتجدد كل دقيقة والصفحة ظاهرة
@@ -277,21 +531,89 @@
       body: JSON.stringify(body),
     });
     if (!r.ok) throw new Error(await r.text());
-    return r.json();
+    const t = await r.text(); // دالة بدون رد (void) ممكن يرجع فاضي
+    return t ? JSON.parse(t) : null;
   }
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const when = (t) => new Date(t).toLocaleString('ar', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
+  // «قبل 5 دقايق» للأخبار الجديدة، وإلا التاريخ
+  const ago = (t) => {
+    const m = Math.floor((Date.now() - new Date(t).getTime()) / 60000);
+    if (m < 1) return 'الحين';
+    if (m < 60) return 'قبل ' + m + (m <= 10 ? ' دقايق' : ' دقيقة');
+    const h = Math.floor(m / 60);
+    if (h < 24) return 'قبل ' + (h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : h + (h <= 10 ? ' ساعات' : ' ساعة'));
+    const d = Math.floor(h / 24);
+    if (d < 7) return d === 1 ? 'أمس' : 'قبل ' + (d === 2 ? 'يومين' : d + ' أيام');
+    return when(t);
+  };
+  const svg = (h) => { const s = document.createElement('span'); s.innerHTML = h; return s.firstChild; };
+  const LOGO_SVG = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 21a1.6 1.6 0 1 0 0-3.2A1.6 1.6 0 0 0 12 21zm-4.2-4.6 1.4 1.4a4 4 0 0 1 5.6 0l1.4-1.4a6 6 0 0 0-8.4 0zM5 13.6 6.4 15a8 8 0 0 1 11.2 0l1.4-1.4a10 10 0 0 0-14 0zm-2.8-2.8 1.4 1.4a12 12 0 0 1 16.8 0l1.4-1.4a14 14 0 0 0-19.6 0z"/></svg>';
+  const VERIFIED_SVG = '<svg viewBox="0 0 24 24"><path fill="#5BC2EE" d="m23 12-2.4-2.8.3-3.7-3.6-.8-1.9-3.2L12 3 8.6 1.5 6.7 4.7l-3.6.8.3 3.7L1 12l2.4 2.8-.3 3.7 3.6.8 1.9 3.2L12 21l3.4 1.5 1.9-3.2 3.6-.8-.3-3.7L23 12zm-12.9 4.7-3.8-3.8 1.4-1.4 2.4 2.4 6-6 1.4 1.4-7.4 7.4z"/></svg>';
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).then(() => true, () => false);
+    try { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return Promise.resolve(ok); }
+    catch (e) { return Promise.resolve(false); }
+  }
+  // العدّ التنازلي للسحب (كل ثانية، للظاهر بس)
+  function cdFill(c) {
+    const left = new Date(c.dataset.at).getTime() - Date.now();
+    if (left <= 0) {
+      c.className = 'cd now'; c.textContent = '🎲 يتم السحب الحين…'; delete c.dataset.at;
+      // السحب يصير خلال دقايق (pg_cron كل 5): نحدّث كل دقيقة لين تطلع النتيجة
+      if (!cdReload) cdReload = setTimeout(checkDrawn, 60000);
+      return;
+    }
+    const s = Math.floor(left / 1000), parts = [[Math.floor(s / 86400), 'يوم'], [Math.floor(s / 3600) % 24, 'ساعة'], [Math.floor(s / 60) % 60, 'دقيقة'], [s % 60, 'ثانية']];
+    const show = parts[0][0] > 0 ? parts.slice(0, 3) : parts.slice(1);
+    c.textContent = '';
+    for (const [n, l] of show) { const sp = el('span'); sp.appendChild(el('b', '', String(n).padStart(2, '0'))); sp.appendChild(el('small', '', l)); c.appendChild(sp); }
+  }
+  setInterval(() => { if (!document.hidden) document.querySelectorAll('.cd[data-at]').forEach(cdFill); }, 1000);
+  // الرأس يصغر مع السحب (يصغر بعد 90 ويكبر تحت 20: لما يصغر الصفحة تطلع شوي، فبحد واحد كان يرمش)
+  let hdrSm = false;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY, sm = hdrSm ? y > 20 : y > 90;
+    if (sm !== hdrSm) { hdrSm = sm; document.getElementById('hdr').classList.toggle('sm', sm); }
+  }, { passive: true });
+  // «جديد» بوقت النشر (الأخبار مرتّبة بـ created_at، والمجدول ينزل متأخر برقم قديم)؛ ينقرا مرة لكل فتحة
+  const seenAt0 = +(ls('yn-news-seen-at') || 0);
+  let lastPosts = null, cdReload = null;
+  // ننتظر النتيجة: نسأل عن السحوبات بس، والصفحة تنرسم من جديد لما يصير السحب (كانت تنرسم كل دقيقة فترمش وتضيع مكانك)
+  async function checkDrawn() {
+    cdReload = null;
+    try {
+      const info = await rpc('news_draw_info', { p_device: dev });
+      if (info.some((d) => draws[d.id] && !draws[d.id].drawn && d.drawn)) { load(); return; }
+      // السحب اللي ننتظره انحذف (أو انلغى وما عاد يطلع): نوقف ونعيد الرسم
+      const waiting = Object.values(draws).filter((d) => !d.drawn && new Date(d.draw_at).getTime() <= Date.now());
+      if (!waiting.some((w) => info.some((d) => d.id === w.id))) { load(); return; }
+    } catch (e) {}
+    cdReload = setTimeout(checkDrawn, 60000);
+  }
+  let watching = null; // السحوبات اللي طالب فيها تذكير (من السيرفر، news_my_watch)
 
   function freeBox(p) {
     const box = el('div', 'free');
     if (p.my_card) {
+      box.className = 'free tk';
       box.appendChild(el('div', 'ok', '🎁 كرتك المجاني'));
       box.appendChild(el('div', 'code', p.my_card.username));
+      const cp = el('button', 'cp', '📋 نسخ الرقم'); cp.type = 'button';
+      cp.onclick = async () => { cp.textContent = (await copyText(p.my_card.username)) ? '✅ انسخ' : 'انسخه يدوي'; setTimeout(() => { cp.textContent = '📋 نسخ الرقم'; }, 1800); };
+      box.appendChild(cp);
       if (p.my_card.password) box.appendChild(el('div', 'muted', 'كلمة المرور: ' + p.my_card.password));
       box.appendChild(el('div', 'muted', 'ادخل فيه من صفحة شبكة يوسف نت'));
       return box;
     }
-    box.appendChild(el('div', '', '🎁 ' + p.free_left + ' كرت مجاني باقي من ' + p.free_total + (p.members_only ? ' · للأعضاء' : '')));
+    const fh = el('div', 'fh');
+    fh.appendChild(el('span', 'fi', '🎁'));
+    const ft = el('div');
+    ft.appendChild(el('b', '', p.free_left > 0 ? p.free_left + ' كرت مجاني باقي' : 'خلصت الكروت المجانية'));
+    ft.appendChild(el('small', '', 'من ' + p.free_total + (p.members_only ? ' · للأعضاء بس' : ' · للأسرع')));
+    fh.appendChild(ft); box.appendChild(fh);
+    const bar = el('div', 'bar'), bi = el('i'); bi.style.width = Math.round(100 * Math.max(0, p.free_left) / Math.max(1, p.free_total)) + '%';
+    bar.appendChild(bi); box.appendChild(bar);
     const b = el('button', '', p.free_left > 0 ? 'خذ كرتك المجاني' : 'خلصت الكروت');
     b.type = 'button'; b.disabled = p.free_left <= 0;
     const note = el('div', 'muted');
@@ -348,7 +670,12 @@
   function winnerEl(p, d, i) {
     const c = (d.cheers || [])[i] || { counts: {}, total: 0 };
     const w = el('div', 'wr' + (c.me ? ' me' : ''));
+    const wa = el('span', 'wa', (String(d.winners[i] || '?').trim()[0] || '?'));
+    if (d.winners.length > 1) wa.appendChild(el('i', '', String(i + 1)));
+    w.appendChild(wa);
     w.appendChild(el('div', 'wn', (c.me ? '🏆 أنت الفائز: ' : '🏆 ') + d.winners[i]));
+    w.appendChild(el('span', 'tot', c.total ? '🎉 ' + c.total : '✨ مبروك'));
+    w.appendChild(el('div', 'wt', c.me ? 'مبروك! الكرت فوق' : d.winners.length > 1 ? 'الفائز رقم ' + (i + 1) : 'فاز بالسحب'));
     const note = el('div', 'muted');
     if (c.me) {
       const nm = (c.names || []).filter(Boolean);
@@ -379,7 +706,12 @@
         row.querySelectorAll('button').forEach((x) => { x.disabled = true; });
         try {
           const r = await rpc('news_draw_cheer', { p_post: p.id, p_idx: i, p_device: dev, p_kind: kind });
-          if (r.ok) { d.cheers = r.cheers; w.replaceWith(winnerEl(p, d, i)); return; }
+          if (r.ok) {
+            d.cheers = r.cheers;
+            const nw = winnerEl(p, d, i); w.replaceWith(nw);
+            if (kind) { const nb = [...nw.querySelectorAll('button.ch')].find((x) => x.classList.contains('on')); const bb = nb && nb.querySelector('b'); if (bb) bb.classList.add('bump'); }
+            return;
+          }
           note.className = 'bad';
           note.textContent = r.error === 'members_only' ? 'انضم للقناة فوق عشان تبارك' : r.error === 'closed' ? 'انتهى وقت التبريكات'
             : r.error === 'too_many' ? 'ضغط كثير، جرّب بعد شوي' : 'ما انحفظ، جرّب مرة ثانية';
@@ -417,7 +749,9 @@
       return box;
     }
     box.appendChild(el('div', 'big', '🎟️ سحب على ' + p.free_total + (p.free_total === 1 ? ' كرت مجاني' : ' كروت مجانية')));
-    box.appendChild(el('div', 'muted', 'السحب: ' + when(d.draw_at) + ' · ' + d.entries + ' مشترك'));
+    const cd = el('div', 'cd'); cd.dataset.at = d.draw_at; cdFill(cd); box.appendChild(cd);
+    box.appendChild(el('div', 'muted', 'السحب: ' + when(d.draw_at)));
+    box.appendChild(el('div', 'ents', '👥 ' + d.entries + (d.entries === 1 ? ' مشترك' : ' مشتركين')));
     const note = el('div', 'muted');
     const b = el('button', '', d.entered ? '✅ أنت مشترك في السحب' : 'اشترك في السحب');
     b.type = 'button'; b.disabled = d.entered;
@@ -449,23 +783,91 @@
     };
     box.appendChild(b); box.appendChild(note);
     if (!d.entered) box.appendChild(el('div', 'muted', 'لازم الإشعارات مفعّلة عشان يوصلك لو فزت'));
+    // ذكّرني قبل السحب بربع ساعة (للأعضاء؛ الحالة على الجوال، والسيرفر هو اللي يرسل)
+    if (me && new Date(d.draw_at).getTime() - Date.now() > 2 * 60000) {
+      const wk = 'yn-watch-' + p.id;
+      let on = watching ? watching.has(p.id) : ls(wk) === '1';
+      const wb = el('button', 'watch' + (on ? ' on' : ''), on ? '✅ بنذكّرك قبل السحب بربع ساعة' : '🔔 ذكّرني قبل السحب'); wb.type = 'button';
+      wb.onclick = async () => {
+        wb.disabled = true;
+        if (!on) {
+          const ps = await enablePush();
+          if (ps === 'denied' || ps === 'off' || ps === 'error') {
+            note.className = 'bad'; note.textContent = ps === 'denied' ? 'التذكير يحتاج الإشعارات. ' + DENIED : 'التذكير يحتاج الإشعارات: فعّلها وجرّب مرة ثانية';
+            wb.disabled = false; return;
+          }
+        }
+        try {
+          const r = await rpc('news_draw_watch_set', { p_post: p.id, p_device: dev, p_on: !on });
+          if (r && r.ok) {
+            on = r.on; ls(wk, on ? '1' : '0');
+            if (watching) { if (on) watching.add(p.id); else watching.delete(p.id); }
+            wb.className = 'watch' + (on ? ' on' : ''); wb.textContent = on ? '✅ بنذكّرك قبل السحب بربع ساعة' : '🔔 ذكّرني قبل السحب';
+            if (on) burst(wb, '🔔', 8);
+          } else { note.className = 'bad'; note.textContent = r && r.error === 'closed' ? 'السحب قرّب، تابعه من هنا' : r && r.error === 'members_only' ? 'انضم للقناة فوق أول' : 'ما انحفظ، جرّب مرة ثانية'; }
+        } catch (e) { note.className = 'bad'; note.textContent = 'تأكد إنك متصل بالنت وجرّب مرة ثانية'; }
+        wb.disabled = false;
+      };
+      box.appendChild(wb);
+    }
     return box;
+  }
+
+  function stats(posts) {
+    const h = document.getElementById('hStats'); if (!h) return;
+    h.textContent = '';
+    const open = posts.filter((p) => draws[p.id] && !draws[p.id].drawn).length;
+    const avail = posts.filter((p) => !draws[p.id] && p.free_left > 0 && !p.my_card);
+    // اللي للأعضاء بس ما يقدر ياخذ منها الزائر: تصير دعوة للانضمام
+    const left = avail.filter((p) => me || !p.members_only).reduce((t, p) => t + p.free_left, 0);
+    const forMembers = me ? 0 : avail.filter((p) => p.members_only).reduce((t, p) => t + p.free_left, 0);
+    if (open) h.appendChild(el('span', 'st', '🎟️ ' + (open === 1 ? 'سحب مفتوح' : open + ' سحوبات مفتوحة')));
+    if (left) h.appendChild(el('span', 'st', '🎁 ' + left + ' كرت مجاني'));
+    if (forMembers) h.appendChild(el('span', 'st', '✨ انضم وخذ من ' + forMembers + ' كرت مجاني'));
+    if (me) h.appendChild(el('span', 'st', '✅ أنت عضو'));
   }
 
   function render(posts) {
     const list = document.getElementById('list');
     list.innerHTML = '';
-    if (!posts.length) { list.appendChild(el('div', 'empty', 'ما فيه أخبار لين الحين')); return; }
+    lastPosts = posts;
+    stats(posts);
+    if (!posts.length) { const e = el('div', 'empty'); e.appendChild(el('span', 'ei', '📭')); e.appendChild(document.createTextNode('ما فيه أخبار لين الحين، فعّل الإشعارات ويوصلك أول عرض')); list.appendChild(e); return; }
     for (const p of posts) {
       const card = el('article', 'post');
+      const ph = el('div', 'ph');
+      const av = el('span', 'av'); av.appendChild(svg(LOGO_SVG)); ph.appendChild(av);
+      const who = el('div', 'who'), wb = el('b', '', 'يوسف نت'); wb.appendChild(svg(VERIFIED_SVG)); who.appendChild(wb);
+      who.appendChild(el('small', '', ago(p.at))); ph.appendChild(who);
+      const d = draws[p.id];
+      if (d && !d.drawn) ph.appendChild(el('span', 'bdg draw', '🎟️ سحب'));
+      else if (seenAt0 && new Date(p.at).getTime() > seenAt0) ph.appendChild(el('span', 'bdg new', 'جديد'));
+      else if (!d && p.free_left > 0 && !p.my_card) ph.appendChild(el('span', 'bdg free', '🎁 مجاني'));
+      card.appendChild(ph);
       if (p.image) { const im = el('img'); im.src = IMG + p.image; im.alt = ''; im.loading = 'lazy'; card.appendChild(im); }
       const pb = el('div', 'pb');
       pb.appendChild(el('h2', '', p.title));
-      if (p.body) pb.appendChild(el('div', 'body', p.body));
+      if (p.body) {
+        const body = el('div', 'body', p.body); pb.appendChild(body);
+        if (p.body.length > 320 || p.body.split('\n').length > 7) {
+          body.classList.add('clamp');
+          const more = el('button', 'more', 'اقرأ المزيد'); more.type = 'button';
+          more.onclick = () => { const c = body.classList.toggle('clamp'); more.textContent = c ? 'اقرأ المزيد' : 'أقل'; };
+          pb.appendChild(more);
+        }
+      }
       if (p.free_total > 0) pb.appendChild(draws[p.id] ? drawBox(p, draws[p.id]) : freeBox(p));
       const meta = el('div', 'meta');
       meta.appendChild(el('span', '', when(p.at)));
       meta.appendChild(el('span', 'sp'));
+      // مشاركة الخبر (رابط القناة بدون الماك ولا رقم الجهاز)
+      const share = el('button', 'share', '↗ مشاركة'); share.type = 'button';
+      share.onclick = async () => {
+        const url = location.origin + location.pathname, text = p.title + ' · قناة يوسف نت';
+        try { if (navigator.share) { await navigator.share({ title: p.title, text, url }); return; } } catch (e) { return; }
+        window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank');
+      };
+      meta.appendChild(share);
       const like = el('button', 'like' + (p.liked ? ' on' : ''), (p.liked ? '❤️ ' : '🤍 ') + (p.likes || 0));
       like.type = 'button';
       like.onclick = async () => {
@@ -479,13 +881,60 @@
       card.appendChild(pb);
       list.appendChild(card);
     }
-    if (posts[0]) ls('yn-news-seen', String(posts[0].id));
+    if (posts[0]) {
+      ls('yn-news-seen', String(posts[0].id));
+      const top = Math.max(...posts.map((x) => new Date(x.at).getTime() || 0));
+      if (top > (+(ls('yn-news-seen-at') || 0))) ls('yn-news-seen-at', String(top));
+    }
   }
+
+  // ---------- كروتي ----------
+  async function openMyCards() {
+    const sheet = document.getElementById('myc'), list = document.getElementById('mycList');
+    sheet.hidden = false; list.innerHTML = '';
+    list.appendChild(el('div', 'sk')).innerHTML = '<i style="width:50%"></i><i></i>';
+    let cards;
+    try { cards = await rpc('news_my_cards', { p_device: dev }); }
+    catch (e) { list.innerHTML = ''; list.appendChild(el('div', 'empty', 'ما قدرنا نجيب كروتك: تأكد إنك متصل بالنت')); return; }
+    list.innerHTML = '';
+    if (!cards || !cards.length) {
+      const e = el('div', 'empty'); e.appendChild(el('span', 'ei', '🎟️'));
+      e.appendChild(document.createTextNode('لين الحين ما أخذت كروت. اشترك في السحوبات وخذ من العروض المجانية'));
+      list.appendChild(e); return;
+    }
+    for (const c of cards) {
+      const m = el('div', 'mc' + (c.gift ? ' gift' : c.draw ? ' draw' : ''));
+      const t = el('div', 't');
+      t.appendChild(el('b', '', c.gift ? '🎁 هدية' : c.draw ? '🏆 سحب' : '🎉 عرض'));
+      t.appendChild(el('span', '', c.title || 'عرض انتهى'));
+      m.appendChild(t);
+      const r = el('div', 'r'); r.appendChild(el('div', 'code', c.username));
+      const cp = el('button', '', '📋 نسخ'); cp.type = 'button';
+      cp.onclick = async () => { cp.textContent = (await copyText(c.username)) ? '✅' : '—'; setTimeout(() => { cp.textContent = '📋 نسخ'; }, 1500); };
+      r.appendChild(cp); m.appendChild(r);
+      m.appendChild(el('small', '', (c.password ? 'كلمة المرور: ' + c.password + ' · ' : '') + (c.claimed_at ? 'أخذته ' + ago(c.claimed_at) : '')));
+      list.appendChild(m);
+    }
+  }
+  // زر الرجوع في الأندرويد يقفل النافذة بس (مثل عارض الصور)، مو يطلّعه من القناة
+  let mycHist = false;
+  function closeMyCards() {
+    document.getElementById('myc').hidden = true;
+    if (mycHist) { mycHist = false; history.back(); }
+  }
+  window.addEventListener('popstate', () => { if (mycHist) { mycHist = false; document.getElementById('myc').hidden = true; } });
+  document.getElementById('myBtn').onclick = () => {
+    if (!mycHist) { try { history.pushState({ ynMyc: 1 }, ''); mycHist = true; } catch (e) {} }
+    openMyCards();
+  };
+  document.getElementById('mycX').onclick = closeMyCards;
+  document.getElementById('myc').onclick = (e) => { if (e.target.id === 'myc') closeMyCards(); };
 
   async function load() {
     try {
       const feed = rpc('news_feed', { p_device: dev, p_limit: 30 });
       try { draws = {}; for (const d of await rpc('news_draw_info', { p_device: dev })) draws[d.id] = d; } catch (e) {} // قبل v58
+      try { if (me) watching = new Set(await rpc('news_my_watch', { p_device: dev })); } catch (e) {} // قبل v121: من الجوال
       render(await feed);
     }
     catch (e) { document.getElementById('list').innerHTML = '<div class="empty">ما قدرنا نحمّل الأخبار: تأكد إنك متصل بالنت</div>'; }
@@ -554,11 +1003,99 @@
     };
   }
 
+  // ---------- إجبار الأعضاء على الإشعارات (بطلب يوسف: نص الأعضاء ما فعّلوها) ----------
+  // العضو بدون إشعارات تتغطى القناة (`#pgate`) لين يفعّلها أو يطلع من القناة. ما يتقفل لو 'error'
+  // (غالباً لسا ما دخل النت بكرت فخادم الإشعارات ما يوصل) ولا جوال ما يدعمها أصلاً (آيفون قديم من الشاشة الرئيسية)
+  const inApp = /FBAN|FBAV|Instagram|; wv\)|CaptiveNetworkSupport/.test(navigator.userAgent); // متصفح داخل تطبيق أو نافذة الدخول
+  // رابط القناة للآيفون: فيه رمز مرة وحدة (update_v121) والماك عشان القناة من الشاشة الرئيسية تبقى نفس العضو
+  let linkCode = null;
+  async function iosLink() {
+    const u = new URL(location.href);
+    u.hash = ''; u.searchParams.delete('dev');
+    if (linkCode === null) { try { linkCode = (await rpc('news_dev_link', { p_device: dev })) || ''; } catch (e) { linkCode = ''; } }
+    if (linkCode) u.searchParams.set('link', linkCode); else u.searchParams.delete('link');
+    if (mac) u.searchParams.set('mac', mac);
+    if (home) u.searchParams.set('home', home);
+    return u.toString();
+  }
+  let gateBusy = false;
+  async function checkGate(st) {
+    const g = document.getElementById('pgate');
+    if (!me) { g.hidden = true; document.body.style.overflow = ''; return; }
+    st = st || await pushState();
+    const iosBrowser = st === 'unsupported' && isIos && !standalone;
+    const otherBrowser = st === 'unsupported' && !isIos && inApp;
+    const block = st === 'off' || st === 'denied' || iosBrowser || otherBrowser;
+    g.hidden = !block;
+    document.body.style.overflow = block ? 'hidden' : '';
+    if (!block) return;
+    const T = document.getElementById('pgT'), P = document.getElementById('pgP'), O = document.getElementById('pgSteps');
+    const B = document.getElementById('pgBtn'), C = document.getElementById('pgCopy');
+    const steps = (a) => { O.innerHTML = ''; a.forEach((x) => O.appendChild(el('li', '', x))); O.hidden = !a.length; };
+    C.hidden = !(iosBrowser || otherBrowser); B.hidden = false;
+    if (iosBrowser) {
+      // الآيفون يرسل إشعارات بس للقناة المضافة للشاشة الرئيسية، والرابط فيه رقم الجهاز (iosLink)
+      linkCode = null; // رمز جديد كل ما تطلع الشاشة (يعيش نص ساعة)
+      iosLink().then((u) => { try { history.replaceState(null, '', u); } catch (e) {} });
+      T.textContent = 'أضف القناة للشاشة الرئيسية';
+      P.textContent = 'الآيفون ما يرسل إشعارات إلا للقناة من الشاشة الرئيسية. عشان يوصلك كل عرض وكرت مجاني ونتيجة السحب:';
+      steps([inApp ? 'اضغط «نسخ رابط القناة» تحت وافتحه في سفاري' : 'تأكد إنك في سفاري',
+        'اضغط زر المشاركة ⬆️ تحت', 'اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة»',
+        'افتح «يوسف نت» من الشاشة الرئيسية واضغط «فعّل الإشعارات»']);
+      B.hidden = true;
+    } else if (otherBrowser) {
+      T.textContent = 'افتح القناة في كروم';
+      P.textContent = 'هذي النافذة ما تدعم الإشعارات. انسخ رابط القناة وافتحه في متصفح كروم وفعّل الإشعارات من هناك.';
+      steps([]); B.hidden = true;
+    } else if (st === 'denied') {
+      T.textContent = 'الإشعارات مقفولة';
+      P.textContent = 'قفلتها قبل، ولازم تفتحها من المتصفح عشان تكمّل في القناة:';
+      steps(['اضغط 🔒 أو ⓘ جنب رابط الصفحة فوق (أو ⋮ ← معلومات الموقع)', 'اختر «الأذونات» أو «إعدادات الموقع»',
+        'الإشعارات ← «سماح»', 'ارجع هنا واضغط «فعّلتها، كمّل»']);
+      B.textContent = 'فعّلتها، كمّل';
+    } else {
+      T.textContent = 'فعّل الإشعارات عشان تكمّل';
+      P.textContent = 'أعضاء القناة يوصلهم إشعار بكل عرض وكرت مجاني ونتيجة السحب، وتنبيه قبل ما يخلص كرتك. اضغط الزر واختر «سماح».';
+      steps([]); B.textContent = '🔔 فعّل الإشعارات';
+    }
+  }
+  function setupGate() {
+    const err = document.getElementById('pgErr');
+    document.getElementById('pgBtn').onclick = async () => {
+      if (gateBusy) return; gateBusy = true; err.textContent = '';
+      const r = await enablePush();
+      gateBusy = false;
+      if (r === 'on') { showBell('on'); checkGate('on'); return; }
+      if (r === 'error') {
+        // خادم الإشعارات ما يوصل (غالباً لسا ما دخل النت بكرت): نخليه يكمّل، ويرجع يتشيّك المرة الجاية
+        document.getElementById('pgate').hidden = true; document.body.style.overflow = '';
+        showBell('off'); return;
+      }
+      err.textContent = r === 'denied' ? '' : 'لازم تختار «سماح» لما يسألك المتصفح';
+      checkGate(r);
+    };
+    document.getElementById('pgCopy').onclick = () => {
+      const done = () => { err.textContent = '✅ انسخ الرابط: افتح سفاري أو كروم والصقه'; };
+      iosLink().then((t) => {
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, () => prompt('انسخ الرابط:', t));
+        else prompt('انسخ الرابط:', t);
+      });
+    };
+    document.getElementById('pgLeave').onclick = async () => {
+      if (!confirm('تطلع من القناة؟ ما يوصلك شي من العروض والكروت المجانية للأعضاء')) return;
+      await doLeave('push');
+    };
+    // رجع من إعدادات المتصفح: نتشيّك على طول
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && me) checkGate().catch(() => {}); });
+  }
+
   // ---------- الانضمام (اختياري) ----------
   function showMe() {
+    if (lastPosts) stats(lastPosts);
     document.getElementById('join').hidden = false;
     document.getElementById('joinForm').hidden = !!me;
     document.getElementById('joined').hidden = !me;
+    document.getElementById('jEdit').hidden = true;
     if (me) document.getElementById('jHello').textContent = 'أهلاً ' + me.name;
   }
   document.getElementById('jBtn').onclick = async () => {
@@ -568,6 +1105,8 @@
     // الإشعارات لازم قبل الانضمام (إلا الآيفون من المتصفح: ما يدعمها إلا من الشاشة الرئيسية)
     const ps = await enablePush();
     if (ps === 'denied') { err.textContent = 'لازم تفعّل الإشعارات عشان تنضم. ' + DENIED; return; }
+    // الآيفون من سفاري أو نافذة ما تدعمها: ينضم وعلى طول تطلع له شاشة الإشعارات (checkGate) بالخطوات
+    // (في الشاشة الرئيسية يبقى نفس العضو: الرابط فيه رقم الجهاز)
     if (ps === 'off') { err.textContent = 'لازم توافق على الإشعارات عشان تنضم، اضغط "انضم" مرة ثانية واختر "سماح"'; return; }
     // 'error' غالباً لأنه لسا ما دخل النت بكرت (خادم الإشعارات ما يوصل): ينضم، والجرس يذكّره بعدين
     try {
@@ -575,17 +1114,63 @@
         p_ua: String(navigator.userAgent || '').slice(0, 300) });
       if (!r.ok) { err.textContent = r.error === 'phone' ? 'رقم الجوال غلط' : 'ما قدرنا نضيفك، جرّب بعد شوي'; return; }
       me = { name: r.name, phone: r.phone }; err.textContent = ''; showMe(); load();
-      showBell(await pushState());
+      const st = await pushState(); showBell(st); checkGate(st);
     } catch (e) { err.textContent = 'تأكد إنك متصل بالنت وجرّب مرة ثانية'; }
   };
-  document.getElementById('jLeave').onclick = async () => {
-    if (!confirm('تطلع من القناة؟')) return;
-    try { await rpc('news_leave', { p_device: dev }); me = null; showMe(); } catch (e) {}
+  // ---------- ⋮: تعديل اسمي ورقمي، والخروج بسببه (update_v116) ----------
+  function showEdit(note) {
+    document.getElementById('joined').hidden = true;
+    document.getElementById('jEdit').hidden = false;
+    document.getElementById('eName').value = (me && me.name) || '';
+    document.getElementById('ePhone').value = (me && me.phone) || '';
+    document.getElementById('eErr').textContent = note || '';
+    document.getElementById('eName').focus();
+  }
+  document.getElementById('eCancel').onclick = () => showMe();
+  document.getElementById('eSave').onclick = async () => {
+    const name = document.getElementById('eName').value.trim(), phone = document.getElementById('ePhone').value.trim();
+    const err = document.getElementById('eErr');
+    if (!name) { err.textContent = 'اكتب اسمك'; return; }
+    try {
+      // news_join لنفس الجهاز يعدّل بس (تاريخ الانضمام والسحوبات ما تتغيّر)
+      const r = await rpc('news_join', { p_device: dev, p_name: name, p_phone: phone || null, p_mac: mac || null,
+        p_ua: String(navigator.userAgent || '').slice(0, 300) });
+      if (!r || !r.ok) { err.textContent = r && r.error === 'phone' ? 'رقم الجوال غلط' : 'ما قدرنا نحفظ، جرّب بعد شوي'; return; }
+      me = Object.assign({}, me, { name: r.name, phone: r.phone }); showMe();
+    } catch (e) { err.textContent = 'تأكد إنك متصل بالنت وجرّب مرة ثانية'; }
+  };
+  const LEAVE_WHY = [['edit', 'أبغى أغيّر اسمي أو رقمي'], ['many', 'الإشعارات كثيرة'], ['useless', 'ما أستفيد من القناة'],
+    ['nowin', 'ما فزت بشي'], ['other', 'سبب ثاني']];
+  async function doLeave(reason, note) {
+    try {
+      try { await rpc('news_leave', { p_device: dev, p_reason: reason || null, p_note: note || null }); }
+      catch (e) { await rpc('news_leave', { p_device: dev }); } // قبل v116: بدون السبب
+      me = null; showMe(); checkGate(); load();
+      return true;
+    } catch (e) { alert('تأكد إنك متصل بالنت وجرّب مرة ثانية'); return false; }
+  }
+  function askLeave() {
+    menu.innerHTML = ''; const card = el('div', 'cd');
+    card.appendChild(el('div', 'it tt', 'ليش تبغى تطلع من القناة؟'));
+    LEAVE_WHY.forEach(([k, t]) => menuItem(card, t, () => {
+      if (k === 'edit') { showEdit('تقدر تعدّل اسمك ورقمك هنا بدون ما تطلع'); return; }
+      const note = k === 'other' ? prompt('وش السبب؟ (اختياري)') : '';
+      if (note === null) return; // ألغى
+      doLeave(k, note);
+    }, k === 'edit' ? '' : 'dl'));
+    menuItem(card, 'رجوع (ما أبغى أطلع)', () => {}, 'sv');
+    menu.appendChild(card); menu.style.display = 'flex';
+  }
+  document.getElementById('jMore').onclick = () => {
+    menu.innerHTML = ''; const card = el('div', 'cd');
+    menuItem(card, '✏️ تعديل اسمي ورقمي', () => showEdit());
+    menuItem(card, 'خروج من القناة', askLeave, 'dl');
+    menu.appendChild(card); menu.style.display = 'flex';
   };
 
   // ---------- رسائل المدير للعضو (update_v58)، ومثل واتساب (update_v86) ----------
   // نفس ألوان التطبيق (app/lib/chat_themes.dart): [الخلفية، فقاعتي، فقاعة يوسف نت، النص، الوقت]
-  const THEMES = {"default":["#ECE5DD","#DCF8C6","#FFFFFF","#10222C","#667781"],"sky":["#E3F2FD","#BBDEFB","#FFFFFF","#0D2A3A","#5E7A8C"],"mint":["#E0F2F1","#B2DFDB","#FFFFFF","#103030","#5B7A78"],"rose":["#FCE4EC","#F8BBD0","#FFFFFF","#3A1020","#8C5E6E"],"sand":["#F5EBDD","#FFE0B2","#FFFFFF","#3A2A10","#8C7A5E"],"brand":["#E8EEF1","#5BC2EE","#FFFFFF","#073449","#4F6B78"],"night":["#0B141A","#005C4B","#202C33","#E9EDEF","#8696A0"]};
+  const THEMES = {"default":["#EFEAE2","#D9FDD3","#FFFFFF","#111B21","#667781"],"sky":["#E3F2FD","#BBDEFB","#FFFFFF","#0D2A3A","#5E7A8C"],"mint":["#E0F2F1","#B2DFDB","#FFFFFF","#103030","#5B7A78"],"rose":["#FCE4EC","#F8BBD0","#FFFFFF","#3A1020","#8C5E6E"],"sand":["#F5EBDD","#FFE0B2","#FFFFFF","#3A2A10","#8C7A5E"],"brand":["#E8EEF1","#5BC2EE","#FFFFFF","#073449","#4F6B78"],"night":["#0B141A","#144D37","#1F2C34","#E9EDEF","#8696A0"]};
   const EMO = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
   let chatRev = null, chatMsgs = [], chatLegacy = false, replyTo = null, pinIdx = 0, chatTheme = null;
   const hidKey = 'yn-news-chat-hid';
@@ -610,6 +1195,16 @@
       if (!m.mk) menuItem(card, 'نسخ', () => { navigator.clipboard?.writeText(m.text).catch(() => {}); });
     }
     menuItem(card, 'حذف عندي', () => { hideMsg(m.id); renderChat(); }, 'dl');
+    // رسالتي خلال يومين (update_v115)
+    if (!m.admin && !m.deleted && m.id && Date.now() - Date.parse(m.at) < 172800000) {
+      menuItem(card, 'حذف عند الكل', async () => {
+        try {
+          const r = await rpc('chat_user_delete', { p_device: dev, p_id: m.id, p_news: true });
+          if (r?.error === 'too_old') document.getElementById('cErr').textContent = 'فات عليها أكثر من يومين';
+        } catch (x) {}
+        chatRev = null; loadChat();
+      }, 'dl');
+    }
     menu.appendChild(card); menu.style.display = 'flex';
   }
   // ضغطة مطوّلة = القائمة، والسحب لجنب 60 بكسل = رد (v88، مثل واتساب)
@@ -940,6 +1535,15 @@ function vcCheck(){if(vcStop&&(!vcCur||!document.documentElement.contains(vcCur)
   const cSend = document.getElementById('cSend');
   const micToggle = () => { cMic.hidden = !canMic || cText.value.trim() !== ''; cSend.hidden = !cMic.hidden; };
   cText.addEventListener('input', micToggle); micToggle();
+  // «يكتب…» و«يسجّل صوت…» تطلع للمدير بس (update_v113): كل 3 ثواني بالكثير وهو يكتب، و'' لما يوقف
+  let typSent = '', typAt = 0;
+  function typing(k) {
+    const now = Date.now();
+    if (k === typSent && (k === '' || now - typAt < 3000)) return;
+    typSent = k; typAt = now;
+    rpc('chat_typing', { p_device: dev, p_kind: k, p_news: true }).catch(() => {});
+  }
+  cText.addEventListener('input', () => typing(cText.value.trim() ? 't' : ''));
   // مثل الواتساب: اضغط على المايك وكلّم وفك = يرسل، اسحب لفوق = قفل (يكمّل بدون ضغط ومعه إيقاف مؤقت وحذف)،
   // لجنب = إلغاء، وضغطة سريعة = قفل على طول. التسجيل يبدأ مع أول لمسة
   const cHold = document.getElementById('cHold'), cLock = document.getElementById('cLock');
@@ -949,6 +1553,7 @@ function vcCheck(){if(vcStop&&(!vcCur||!document.documentElement.contains(vcCur)
   const recSecs = () => Math.round((recMs + (recPaused || !recSince ? 0 : Date.now() - recSince)) / 1000);
   const fmtS = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   function recUI(mode) { // 'hold' | 'lock' | null
+    typing(mode ? 'r' : '');
     document.getElementById('cForm').style.display = mode === 'lock' ? 'none' : 'flex';
     cRec.style.display = mode === 'lock' ? 'flex' : 'none';
     cText.hidden = mode === 'hold'; cHold.hidden = mode !== 'hold'; cLock.hidden = mode !== 'hold';
@@ -958,6 +1563,7 @@ function vcCheck(){if(vcStop&&(!vcCur||!document.documentElement.contains(vcCur)
     if (mode) recTimer = setInterval(() => {
       const t = fmtS(recSecs());
       document.getElementById('cRecT').textContent = t; document.getElementById('cHoldT').textContent = t;
+      if (!recPaused) typing('r');
       if (recSecs() >= 120) stopRec(false);
     }, 250);
   }
@@ -1036,8 +1642,10 @@ function vcCheck(){if(vcStop&&(!vcCur||!document.documentElement.contains(vcCur)
   setInterval(() => { if (!document.hidden) loadChat(); }, 15000);
   window.addEventListener('hashchange', () => { chatRev = null; loadChat(); });
 
-  rpc('news_me', { p_device: dev, p_mac: mac || null }).then((m) => { me = m; showMe(); loadChat(); pushState().then(showBell).catch(() => {}); }).catch(() => {}).finally(load);
+  devReady.then(() => rpc('news_me', { p_device: dev, p_mac: mac || null })).then((m) => { me = m; showMe(); loadChat();
+    pushState().then((st) => { showBell(st); checkGate(st); }).catch(() => {}); }).catch(() => {}).finally(load);
   setupBell().catch(() => {});
+  setupGate();
 })();
 </script>
 </body>
