@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حالة شبكة يوسف نت</title>
+<meta name="description" content="هل الشبكة شغّالة؟ الأعطال الحين وأي برج عليه صيانة.">
+<!-- معاينة الرابط في قروبات الواتساب (og-status.jpg، تنعاد من scratchpad/og/og.js) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="حالة شبكة يوسف نت">
+<meta property="og:description" content="شوف لو فيه عطل في برجك، ومتى يرجع. تتحدّث كل دقيقة.">
+<meta property="og:url" content="https://card.yousefnet.com/status.html">
+<meta property="og:site_name" content="يوسف نت">
+<meta property="og:locale" content="ar_YE">
+<meta property="og:image" content="https://card.yousefnet.com/og-status.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="حالة شبكة يوسف نت">
+<meta name="twitter:card" content="summary_large_image">
+<!-- نفس الصفحة على العنوان القديم (github.io): قوقل ياخذ الجديد بس -->
+<link rel="canonical" href="https://card.yousefnet.com/status.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* حالة الشبكة للزبائن (net_status في update_v126): الأعطال من تنبيهات الأبراج والخطوط، وإعلانات المدير */
+  :root { --navy: #073449; --sky: #5BC2EE; --bg: #F4F8FA; --card: #fff; --ink: #10222C; --muted: #5E7480;
+          --ok: #1F6B3A; --okbg: #E3F3E8; --bad: #B4432F; --badbg: #FBE4E0; --warn: #8A5A00; --warnbg: #FFF3D6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #08202C; --card: #0E2C3B; --ink: #EAF4F8; --muted: #9DB6C2;
+            --ok: #7FD49A; --okbg: #12382A; --bad: #FF9C8A; --badbg: #3D1E1A; --warn: #FFD27A; --warnbg: #3A2E12; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+         font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; display: flex; flex-direction: column; }
+  header { background: var(--navy); color: #fff; padding: 20px 16px; text-align: center; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 4px 0 0; color: #C9E6F5; font-size: 14px; }
+  main { flex: 1; padding: 18px 14px; max-width: 520px; width: 100%; margin: 0 auto; }
+  .big { border-radius: 18px; padding: 22px 18px; text-align: center; margin-bottom: 14px; }
+  .big .ic { font-size: 44px; line-height: 1; }
+  .big h2 { margin: 10px 0 4px; font-size: 22px; }
+  .big p { margin: 0; font-size: 14px; line-height: 1.7; }
+  .big.ok { background: var(--okbg); color: var(--ok); }
+  .big.bad { background: var(--badbg); color: var(--bad); }
+  .big.load { background: var(--card); color: var(--muted); }
+  .item { background: var(--card); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px;
+          box-shadow: 0 2px 10px rgba(7, 52, 73, .07); border-inline-start: 5px solid var(--bad); }
+  .item.warn { border-inline-start-color: #E0A100; }
+  .item.info { border-inline-start-color: var(--sky); }
+  .item.fixed { border-inline-start-color: var(--ok); opacity: .85; }
+  .item b { display: block; font-size: 17px; overflow-wrap: anywhere; }
+  .item .d { color: var(--muted); font-size: 14px; line-height: 1.7; margin-top: 4px; overflow-wrap: anywhere; }
+  .item .n { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--warnbg); color: var(--warn);
+             font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+  .item .t { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  h3 { font-size: 15px; color: var(--muted); margin: 18px 4px 8px; }
+  .foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 16px; line-height: 1.8; }
+  .foot a { color: inherit; }
+  .btn { display: block; text-align: center; text-decoration: none; font-weight: 700; border-radius: 14px; padding: 13px;
+         margin-top: 14px; background: var(--navy); color: #fff; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>يوسف نت</h1>
+  <p>حالة الشبكة</p>
+</header>
+<main>
+  <div class="big load" id="big"><div class="ic">⏳</div><h2>لحظة…</h2><p>نشيّك حالة الشبكة</p></div>
+  <div id="items"></div>
+  <h3 id="fixedH" hidden>انصلحت قبل شوي</h3>
+  <div id="fixed"></div>
+  <a class="btn" href="https://news.yousefnet.com/news.html#chat">💬 راسلنا من قناة يوسف نت</a>
+  <div class="foot">
+    <div id="upd"></div>
+    <div>لو برجك ما طلع هنا والنت عندك مقطوع: طفّي المودم أو الصحن دقيقة وشغّله، ولو ما رجع راسلنا.</div>
+  </div>
+</main>
+<script>
+  const SUPABASE_URL = 'https://aknkwzcgaenbmekmzwwj.supabase.co';
+  const ANON_KEY = 'sb_publishable_TGWs81AlDWEOKyJC_g5uAA_Z49QGMhQ';
+  const $ = (id) => document.getElementById(id);
+
+  // نفس النصوص في التطبيق (netOutageText في net_status_page.dart)
+  function title(i) {
+    const w = i.where || 'برج في منطقتكم';
+    if (i.kind === 'r' || i.kind === 'p') return w + ': منقطع';
+    if (i.kind === 'm') return w + ': بث الجوالات منقطع';
+    if (i.kind === 'line') return 'ضعف في سرعة الشبكة';
+    return i.title || '';
+  }
+  // اللي انصلح: المكان بس (بدون «منقطع»)
+  function fixedTitle(i) {
+    const w = i.where || 'برج في منطقتكم';
+    if (i.kind === 'r' || i.kind === 'p') return w;
+    if (i.kind === 'm') return w + ': بث الجوالات';
+    if (i.kind === 'line') return 'سرعة الشبكة';
+    return i.title || '';
+  }
+  function detail(i) {
+    if (i.kind === 'r' || i.kind === 'p') return 'اللي على هالبرج بدون نت الحين، ونشتغل على إصلاحه.';
+    if (i.kind === 'm') return 'اللي داخلين من الجوال مباشرة على هالبرج بدون نت. الصحون والمودمات شغّالة.';
+    if (i.kind === 'line') return 'واحد من خطوط الإنترنت طايح والشبكة شغّالة على الباقي، فممكن تحس ببطء.';
+    return '';
+  }
+  function ago(t, now) {
+    const m = Math.max(0, Math.round((now - new Date(t)) / 60000));
+    if (m < 1) return 'الحين';
+    if (m < 60) return m === 1 ? 'دقيقة' : m === 2 ? 'دقيقتين' : m + (m <= 10 ? ' دقايق' : ' دقيقة');
+    const h = Math.round(m / 60);
+    if (h < 24) return h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : h + (h <= 10 ? ' ساعات' : ' ساعة');
+    const d = Math.round(h / 24);
+    return d === 1 ? 'يوم' : d === 2 ? 'يومين' : d + ' أيام';
+  }
+  function clock(t) {
+    return new Date(t).toLocaleTimeString('ar', { hour: 'numeric', minute: '2-digit' });
+  }
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function itemEl(i, now, fixed) {
+    const cls = fixed ? 'fixed' : i.kind === 'manual' ? 'info' : i.kind === 'line' ? 'warn' : '';
+    const box = el('div', 'item ' + cls);
+    box.appendChild(el('b', '', fixed ? '✅ ' + fixedTitle(i) : title(i)));
+    const d = fixed ? (i.kind === 'manual' ? 'انتهى ' : 'رجع شغّال ') + (ago(i.until, now) === 'الحين' ? 'الحين' : 'قبل ' + ago(i.until, now)) : detail(i);
+    if (d) box.appendChild(el('div', 'd', d));
+    if (!fixed && i.note) box.appendChild(el('div', 'n', i.note));
+    if (!fixed && i.kind !== 'manual') box.appendChild(el('div', 't', 'من ' + clock(i.since) + ' (قبل ' + ago(i.since, now) + ')'));
+    return box;
+  }
+  function big(cls, ic, h, p) {
+    const b = $('big');
+    b.className = 'big ' + cls;
+    b.replaceChildren(el('div', 'ic', ic), el('h2', '', h), el('p', '', p));
+  }
+
+  let loading = false;
+  async function load() {
+    if (loading) return;
+    loading = true;
+    try {
+      const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/net_status', {
+        method: 'POST',
+        headers: { 'apikey': ANON_KEY, 'Authorization': 'Bearer ' + ANON_KEY, 'Content-Type': 'application/json' },
+        body: '{}', cache: 'no-store',
+      });
+      if (!r.ok) throw new Error(r.status);
+      const s = await r.json();
+      const now = new Date(s.now || Date.now());
+      const items = s.items || [], fixed = s.fixed || [];
+      const down = items.filter((i) => i.kind !== 'manual' && i.kind !== 'line');
+      if (down.length) big('bad', '⚠️', down.length === 1 ? 'فيه عطل في برج' : down.length === 2 ? 'فيه عطل في برجين' : 'فيه عطل في ' + down.length + ' أبراج',
+        'باقي الشبكة شغّالة. التفاصيل تحت.');
+      else if (items.length) big('ok', '✅', 'الشبكة شغّالة', 'فيه ملاحظة تحت.');
+      else big('ok', '✅', 'الشبكة شغّالة', 'ما فيه أعطال معروفة الحين.');
+      $('items').replaceChildren(...items.map((i) => itemEl(i, now, false)));
+      $('fixed').replaceChildren(...fixed.map((i) => itemEl(i, now, true)));
+      $('fixedH').hidden = !fixed.length;
+      $('upd').textContent = 'آخر تحديث ' + clock(new Date()) + ' · تتحدّث لحالها كل دقيقة';
+    } catch (e) {
+      if ($('big').classList.contains('load')) big('load', '📶', 'ما قدرنا نجيب الحالة', 'تأكد من النت (باقة الجوال لو الواي فاي مقطوع) وحدّث الصفحة.');
+      else $('upd').textContent = 'ما قدرنا نحدّث: آخر حالة فوق';
+    } finally {
+      loading = false;
+    }
+  }
+  load();
+  setInterval(() => { if (document.visibilityState === 'visible') load(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(); });
+</script>
+<!-- Cloudflare Web Analytics: الزيارات بس، بدون كوكيز (رابط الصفحة هنا ما فيه بيانات الزبون) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d16556c56c024b95a8fdf84b3430425b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
