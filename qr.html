@@ -102,7 +102,7 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var cardHost = /^https:\/\/yousef-saleh\.github\.io\/yn-card\/(?:index\.html)?#[\w-]+$/;
+  var cardHost = /^https:\/\/(?:yousef-saleh\.github\.io\/yn-card|card\.yousefnet\.com)\/(?:index\.html)?#[\w~-]+$/;
 
   /* نص الباركود → الكرت. الكروت المطبوعة (SmartCreator وغيره) فيها واحد من:
      الرقم بس، الرقم وكلمة المرور (سطر/مسافة/:)، رابط دخول هوتسبوت فيه username وpassword،

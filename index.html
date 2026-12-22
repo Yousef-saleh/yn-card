@@ -67,13 +67,27 @@
 <script>
   const SUPABASE_URL = 'https://aknkwzcgaenbmekmzwwj.supabase.co';
   const ANON_KEY = 'sb_publishable_TGWs81AlDWEOKyJC_g5uAA_Z49QGMhQ';
-  const token = location.hash.slice(1).trim();
+  // الرابط: #<الطلب> وبعد النقل من الرابط القديم #<الطلب>~<رقم الجوال> (عشان نفس الجوال يبقى نفسه)
+  const hashParts = location.hash.slice(1).trim().split('~');
+  const token = hashParts[0];
   const $ = (id) => document.getElementById(id);
   const store = (k, v) => { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); } catch (_) { v = null; } return v; };
 
   // رقم عشوائي لهذا الجوال: لو النت انقطع وقت الفتح، نفس الجوال يرجع ياخذ الكرت (وغيره لا)
   let device = store('yn_device');
+  if (!device && /^[0-9a-f]{32}$/.test(hashParts[1] || '')) { device = hashParts[1]; store('yn_device', device); }
+  if (hashParts.length > 1) { try { history.replaceState(null, '', location.pathname + location.search + '#' + token); } catch (_) {} }
   if (!device) { device = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join(''); store('yn_device', device); }
+
+  // ===== صفحة الكرت انتقلت لـ card.yousefnet.com (بقفل أخضر على دومين الشبكة) =====
+  // الرابط القديم (github.io، الروابط اللي انرسلت قبل): الكرت اللي انفتح على هالجوال يطلع هنا مثل ما هو،
+  // وإلا ينتقل للجديد ومعه رقم الجوال (لو الفتح انقطع قبل، نفس الجوال يقدر يرجع ياخذه هناك)
+  const CARD_HOME = 'https://card.yousefnet.com/';
+  if (location.hostname.endsWith('.github.io') && !/(^|[?&])stay\b/.test(location.search)
+      && /^[0-9a-f]{32}$/.test(token) && !store('yn_card_' + token)) {
+    document.body.style.visibility = 'hidden';
+    location.replace(CARD_HOME + '#' + token + '~' + device);
+  }
 
   function show(id) { for (const x of ['start', 'shown', 'message']) $(x).hidden = x !== id; }
   function message(title, text, cls, retry) {
