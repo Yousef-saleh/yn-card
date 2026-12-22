@@ -494,15 +494,42 @@
   // رقم محفوظ، والرمز ينشال من الرابط بعدها. (رقم الجهاز نفسه ما ينحط في الرابط: اللي ينشارك معه يصير نفس العضو)
   const qLink = q.get('link') || '';
   let devReady = Promise.resolve();
-  if (!dev && /^[0-9a-f]{64}$/.test(qLink)) {
+  if (/^[0-9a-f]{64}$/.test(qLink)) {
     devReady = (async () => {
-      let d = null;
-      try { d = await rpc('news_dev_claim', { p_code: qLink }); } catch (e) {}
-      dev = typeof d === 'string' && /^[A-Za-z0-9_-]{16,64}$/.test(d) ? d : newDev();
-      ls('yn-news-dev', dev);
+      // رقم محفوظ من قبل: يتبدّل بس لو مو عضو (فتح الرابط الجديد من زر الهوتسبوت قبل ما ينتقل من القديم)
+      let keep = false;
+      if (dev) { try { keep = !!(await rpc('news_me', { p_device: dev, p_mac: null })); } catch (e) { keep = true; } }
+      if (!keep) {
+        let d = null;
+        try { d = await rpc('news_dev_claim', { p_code: qLink }); } catch (e) {}
+        if (typeof d === 'string' && /^[A-Za-z0-9_-]{16,64}$/.test(d)) dev = d;
+        else if (!dev) dev = newDev();
+        ls('yn-news-dev', dev);
+      }
       try { const u = new URL(location.href); u.searchParams.delete('link'); history.replaceState(null, '', u.toString()); } catch (e) {}
     })();
   } else if (!dev) { dev = newDev(); ls('yn-news-dev', dev); }
+  // ===== القناة انتقلت لـ news.yousefnet.com (بقفل أخضر على دومين الشبكة) =====
+  // الصفحة القديمة (github.io) تنقل الزبون ومعه رمز مرة وحدة (news_dev_link) عشان يبقى نفس العضو بكروته ورسايله؛
+  // الإشعارات يفعّلها مرة في الرابط الجديد (الإذن لكل عنوان لحاله)، والسيرفر يشيل اشتراك جهازه القديم (update_v125)
+  const NEWS_HOME = 'https://news.yousefnet.com/news.html';
+  if (location.hostname.endsWith('.github.io') && !q.has('stay')) {
+    document.body.innerHTML = '<p style="text-align:center;padding:48px 16px;font:16px system-ui,sans-serif;color:#073449">قناة يوسف نت انتقلت لرابط جديد… لحظة</p>';
+    (async () => {
+      const u = new URL(NEWS_HOME);
+      if (ls('yn-news-dev')) {
+        try {
+          const c = await rpc('news_dev_link', { p_device: dev });
+          if (typeof c === 'string' && /^[0-9a-f]{64}$/.test(c)) u.searchParams.set('link', c);
+        } catch (e) {}
+      }
+      if (mac) u.searchParams.set('mac', mac);
+      if (home) u.searchParams.set('home', home);
+      u.hash = location.hash;
+      location.replace(u.toString());
+    })();
+    return;
+  }
   let me = null; // عضو القناة (news_me)
   // ملف المدير (update_v96): اسمه وصورته في رأس الرسائل وعلى ردوده؛ قبل v96 يبقى "يوسف نت"
   // v97: السطر تحت اسمه و"متصل الحين" (تطبيقه مفتوح)، يتجدد كل دقيقة والصفحة ظاهرة
