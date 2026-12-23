@@ -33,6 +33,8 @@
   .bell p { margin: 0; flex: 1; font-size: 14px; line-height: 1.6; }
   .post { background: var(--card); border-radius: 16px; margin-bottom: 14px; overflow: hidden;
           box-shadow: 0 2px 10px rgba(7, 52, 73, .07); }
+  .post { scroll-margin-top: 96px; }
+  .post.hl { box-shadow: 0 0 0 3px var(--sky); transition: box-shadow 1.5s; }
   .post img { width: 100%; display: block; max-height: 360px; object-fit: cover; }
   .pb { padding: 14px 16px; }
   .pb h2 { margin: 0 0 6px; font-size: 18px; }
@@ -471,6 +473,7 @@
   const SUPABASE_URL = 'https://aknkwzcgaenbmekmzwwj.supabase.co';
   const ANON_KEY = 'sb_publishable_TGWs81AlDWEOKyJC_g5uAA_Z49QGMhQ';
   const IMG = SUPABASE_URL + '/storage/v1/object/public/news/';
+  const SHARE_URL = 'https://n.yousefnet.com/';
   const q = new URLSearchParams(location.search);
   // الماك من صفحة الهوتسبوت (لازم للكرت المجاني)؛ ينحفظ عشان لو انفتحت بعدين من الإشعار
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; };
@@ -493,6 +496,28 @@
   // (`link=`، من شاشة الإشعارات `iosLink`، update_v121) ينبدّل برقم الجهاز عشان يبقى نفس العضو؛ ينقرا بس لو ما فيه
   // رقم محفوظ، والرمز ينشال من الرابط بعدها. (رقم الجهاز نفسه ما ينحط في الرابط: اللي ينشارك معه يصير نفس العضو)
   const qLink = q.get('link') || '';
+  // ===== جسر للرابط القديم (بطلب يوسف: الأعضاء تكرروا) =====
+  // زر «العروض والأخبار» في صفحة الهوتسبوت يفتح الرابط الجديد على طول، ورقم العضو محفوظ في الرابط القديم بس
+  // (التخزين لكل رابط لحاله)، فكان ينضم من جديد. فأول مرة بدون رقم محفوظ: لحظة على الرابط القديم في نفس الجوال،
+  // وهو يرجّعه برمز مرة وحدة (news_dev_link) لو هو عضو، وإلا بـ nb=1 (جديد). مرة وحدة بس (sessionStorage)،
+  // ومو من الشاشة الرئيسية (تطبيق الآيفون/الأندرويد: الرابط القديم ينفتح برّا).
+  const OLD_NEWS = 'https://yousef-saleh.github.io/yn-card/news.html';
+  if (location.hostname === 'news.yousefnet.com' && !dev && !/^[0-9a-f]{64}$/.test(qLink) && !q.has('nb')) {
+    let standalone = navigator.standalone === true, tried = false;
+    try { standalone = standalone || matchMedia('(display-mode: standalone)').matches; } catch (e) {}
+    try { tried = sessionStorage.getItem('yn-news-bridge') === '1'; sessionStorage.setItem('yn-news-bridge', '1'); } catch (e) { tried = true; }
+    if (!standalone && !tried) {
+      const u = new URL(OLD_NEWS);
+      u.searchParams.set('bridge', '1');
+      if (mac) u.searchParams.set('mac', mac);
+      if (home) u.searchParams.set('home', home);
+      u.hash = location.hash;
+      document.body.style.visibility = 'hidden';
+      location.replace(u.toString());
+      return;
+    }
+  }
+  if (q.has('nb')) { try { const u = new URL(location.href); u.searchParams.delete('nb'); history.replaceState(null, '', u.toString()); } catch (e) {} }
   let devReady = Promise.resolve();
   if (/^[0-9a-f]{64}$/.test(qLink)) {
     devReady = (async () => {
@@ -523,6 +548,8 @@
           if (typeof c === 'string' && /^[0-9a-f]{64}$/.test(c)) u.searchParams.set('link', c);
         } catch (e) {}
       }
+      // جسر (الرابط الجديد سأل): مو عضو هنا = جديد، ما يرجع يسأل
+      if (!u.searchParams.has('link')) u.searchParams.set('nb', '1');
       if (mac) u.searchParams.set('mac', mac);
       if (home) u.searchParams.set('home', home);
       u.hash = location.hash;
@@ -701,6 +728,7 @@
   }
 
   let draws = {}; // السحوبات (news_draw_info، update_v58)
+  let buyRules = {}; // شروط السحب (news_draw_rules، update_v128): رقم الخبر → {buyers_only, buyer, skip_last, won_last}
 
   // خبر سحب: قبل الوقت "اشترك في السحب"، وبعده الفائزين (والفائز يطلع له كرته من my_card)
   // ---------- تبريكات الفائز (update_v102) ----------
@@ -809,6 +837,16 @@
     const cd = el('div', 'cd'); cd.dataset.at = d.draw_at; cdFill(cd); box.appendChild(cd);
     box.appendChild(el('div', 'muted', 'السحب: ' + when(d.draw_at)));
     const ents = el('div', 'ents', entsText(d.entries)); ents.dataset.post = p.id; box.appendChild(ents);
+    const rule = buyRules[p.id];
+    const warn = (t) => { const w = el('div', 'bad', t); w.style.fontSize = '13px'; box.appendChild(w); };
+    if (rule && rule.buyers_only) {
+      box.appendChild(el('div', 'muted', '🛒 السحب للزبائن اللي اشتروا كرت خلال آخر 30 يوم'));
+      if (rule.buyer === false) warn('ما شفنا جوالك داخل بكرت مدفوع هالشهر: اشترِ كرت وادخل فيه من نفس الجوال قبل السحب عشان تقدر تفوز');
+    }
+    if (rule && rule.skip_last) {
+      box.appendChild(el('div', 'muted', '🔁 اللي فاز في آخر سحب ما يفوز في هذا السحب'));
+      if (rule.won_last) warn('فزت في آخر سحب 🎉 فهذا السحب لغيرك، وحظ موفق في الجاي');
+    }
     const note = el('div', 'muted');
     const b = el('button', '', d.entered ? '✅ أنت مشترك في السحب' : 'اشترك في السحب');
     b.type = 'button'; b.disabled = d.entered;
@@ -891,7 +929,7 @@
     stats(posts);
     if (!posts.length) { const e = el('div', 'empty'); e.appendChild(el('span', 'ei', '📭')); e.appendChild(document.createTextNode('ما فيه أخبار لين الحين، فعّل الإشعارات ويوصلك أول عرض')); list.appendChild(e); return; }
     for (const p of posts) {
-      const card = el('article', 'post');
+      const card = el('article', 'post'); card.id = 'p' + p.id;
       const ph = el('div', 'ph');
       const av = el('span', 'av'); av.appendChild(svg(LOGO_SVG)); ph.appendChild(av);
       const who = el('div', 'who'), wb = el('b', '', 'يوسف نت'); wb.appendChild(svg(VERIFIED_SVG)); who.appendChild(wb);
@@ -917,10 +955,11 @@
       const meta = el('div', 'meta');
       meta.appendChild(el('span', '', when(p.at)));
       meta.appendChild(el('span', 'sp'));
-      // مشاركة الخبر (رابط القناة بدون الماك ولا رقم الجهاز)
+      // مشاركة الخبر: رابط الخبر n.yousefnet.com/<رقم> (الواتساب يطلّعه بصورته وعنوانه، update_v128)،
+      // بدون الماك ولا رقم الجهاز
       const share = el('button', 'share', '↗ مشاركة'); share.type = 'button';
       share.onclick = async () => {
-        const url = location.origin + location.pathname, text = p.title + ' · قناة يوسف نت';
+        const url = SHARE_URL + p.id, text = p.title + ' · قناة يوسف نت';
         try { if (navigator.share) { await navigator.share({ title: p.title, text, url }); return; } } catch (e) { return; }
         window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank');
       };
@@ -987,12 +1026,25 @@
   document.getElementById('mycX').onclick = closeMyCards;
   document.getElementById('myc').onclick = (e) => { if (e.target.id === 'myc') closeMyCards(); };
 
+  // رابط مشاركة الخبر (n.yousefnet.com/15 → news.html#p15): أول تحميل ينزل للخبر ويلوّنه شوي
+  let jumped = false;
+  function jumpToPost() {
+    if (jumped || !/^#p\d+$/.test(location.hash)) return;
+    jumped = true;
+    const c = document.getElementById(location.hash.slice(1));
+    if (!c) return;
+    c.scrollIntoView({ block: 'start' });
+    c.classList.add('hl');
+    setTimeout(() => c.classList.remove('hl'), 4000);
+  }
   async function load() {
     try {
       const feed = rpc('news_feed', { p_device: dev, p_limit: 30 });
       try { draws = {}; for (const d of await rpc('news_draw_info', { p_device: dev })) draws[d.id] = d; } catch (e) {} // قبل v58
+      try { buyRules = {}; for (const r of await rpc('news_draw_rules', { p_device: dev }) || []) buyRules[r.id] = r; } catch (e) {} // قبل v128
       try { if (me) watching = new Set(await rpc('news_my_watch', { p_device: dev })); } catch (e) {} // قبل v121: من الجوال
       render(await feed);
+      jumpToPost();
     }
     catch (e) { document.getElementById('list').innerHTML = '<div class="empty">ما قدرنا نحمّل الأخبار: تأكد إنك متصل بالنت</div>'; }
   }
