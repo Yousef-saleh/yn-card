@@ -5,8 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>كرت يوسف نت</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#052A3C">
+<!-- معاينة الرابط اللي يرسله المحل بالواتساب (og-card.jpg من tools/og.js). المعاينة ما تفتح الكرت -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="كرت إنترنت من يوسف نت">
+<meta property="og:description" content="افتح الرابط واضغط «اعرض رقم الكرت». ينفتح مرة وحدة على جوالك.">
+<meta property="og:url" content="https://card.yousefnet.com/">
+<meta property="og:site_name" content="يوسف نت">
+<meta property="og:locale" content="ar_YE">
+<meta property="og:image" content="https://card.yousefnet.com/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* الخط من هنا مو من قوقل: الصفحات تنفتح قبل الدخول بكرت، وقوقل مقفول وقتها (الشبكة تسمح بمواقعنا بس) */
+  @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; font-display: swap; src: url(fonts/IBMPlexSansArabic-Regular.woff2) format("woff2"); }
+  @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 700; font-display: swap; src: url(fonts/IBMPlexSansArabic-Bold.woff2) format("woff2"); }
+</style>
 <style>
   /* صفحة الزبون: يفتح الرابط من QR أو واتساب، ويطلع له رقم الكرت مرة وحدة (claim_card في update_v18) */
   :root { --navy: #073449; --sky: #5BC2EE; --bg: #F4F8FA; --card: #fff; --ink: #10222C; --muted: #5E7480;
@@ -17,22 +35,38 @@
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
          font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; display: flex; flex-direction: column; }
-  header { background: var(--navy); color: #fff; padding: 22px 16px; text-align: center; }
-  header h1 { margin: 0; font-size: 22px; }
-  header p { margin: 4px 0 0; color: #C9E6F5; font-size: 14px; }
-  main { flex: 1; padding: 20px 16px; max-width: 460px; width: 100%; margin: 0 auto; }
-  .card { background: var(--card); border-radius: 18px; padding: 22px 18px; text-align: center;
-          box-shadow: 0 2px 10px rgba(7, 52, 73, .08); }
+  /* الرأس الموحّد لصفحات الزبون (الكرت، الحالة، الماسح، الدليل) */
+  header { position: relative; overflow: hidden; color: #fff; padding: 22px 16px 82px; text-align: center;
+           background: linear-gradient(150deg, #052A3C, #0A4A67 60%, #1580A8); }
+  header::before { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; left: -170px; top: -230px; pointer-events: none;
+                   border: 1.5px solid rgba(255,255,255,.08); box-shadow: 0 0 0 50px rgba(255,255,255,.025), 0 0 0 100px rgba(255,255,255,.02); }
+  header img { position: relative; width: 56px; height: 56px; border-radius: 16px; display: block; margin: 0 auto 8px; }
+  header h1 { position: relative; margin: 0; font-size: 22px; line-height: 1.4; }
+  header p { position: relative; margin: 2px 0 0; color: #C9E6F5; font-size: 14px; }
+  main { flex: 1; position: relative; padding: 0 16px 24px; margin: -58px auto 0; max-width: 460px; width: 100%; }
+  .card { background: var(--card); border-radius: 22px; padding: 22px 20px; text-align: center; overflow: hidden;
+          box-shadow: 0 16px 44px rgba(7, 52, 73, .16); }
   .muted { color: var(--muted); font-size: 14px; line-height: 1.7; }
-  .code { font-size: 34px; font-weight: 700; letter-spacing: 2px; direction: ltr; margin: 12px 0 4px;
-          font-variant-numeric: tabular-nums; color: var(--ink); word-break: break-all; }
-  .pass { direction: ltr; font-size: 18px; color: var(--muted); }
-  .pkg { display: inline-block; background: var(--sky); color: var(--navy); font-weight: 700;
-         border-radius: 999px; padding: 4px 14px; font-size: 14px; }
-  button { font: inherit; font-weight: 700; font-size: 17px; border: 0; border-radius: 14px; cursor: pointer;
-           padding: 14px 18px; width: 100%; margin-top: 16px; background: var(--navy); color: #fff; }
-  button.light { background: transparent; color: var(--ink); border: 2px solid var(--sky); }
+  /* الكرت نفسه: تذكرة بلون الفئة وثقبين على الجنب */
+  .band { background: linear-gradient(120deg, #073449, #0E6488); color: #fff; margin: -22px -20px 0; padding: 15px 20px;
+          display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 700; }
+  .pkg { background: var(--sky); color: #073449; font-weight: 700; border-radius: 999px; padding: 4px 14px; font-size: 14px; overflow-wrap: anywhere; }
+  .cut { position: relative; border-top: 2px dashed #CFDDE5; margin: 0 -20px; height: 0; }
+  .cut::before, .cut::after { content: ""; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--bg); }
+  .cut::before { right: -13px; } .cut::after { left: -13px; }
+  .lb { color: var(--muted); font-size: 14px; margin-top: 18px; }
+  .code { font-size: clamp(26px, 9.4vw, 36px); font-weight: 700; letter-spacing: 3px; direction: ltr; margin: 2px 0 4px; line-height: 1.35;
+          font-variant-numeric: tabular-nums; color: var(--ink); word-break: break-all; user-select: all; -webkit-user-select: all; }
+  .pass { font-size: 17px; color: var(--muted); } .pass b { direction: ltr; unicode-bidi: isolate; color: var(--ink); user-select: all; -webkit-user-select: all; }
+  button, .btn { display: flex; align-items: center; justify-content: center; gap: 9px; font: inherit; font-weight: 700; font-size: 17px; border: 0; border-radius: 14px;
+                 cursor: pointer; padding: 14px 18px; width: 100%; margin-top: 16px; background: var(--navy); color: #fff; text-decoration: none; }
+  .go { background: linear-gradient(120deg, #0B8F5A, #0FA873); box-shadow: 0 8px 20px rgba(16,185,129,.3); }
+  .go svg { width: 21px; height: 21px; fill: #fff; transform: scaleX(-1); }
+  button.light { background: transparent; color: var(--ink); border: 2px solid var(--sky); margin-top: 10px; }
   button:disabled { opacity: .6; }
+  @media (prefers-color-scheme: dark) { #reveal { background: #1580A8; } }
+  .hint { text-align: start; background: var(--bg); border-radius: 14px; padding: 12px 14px; margin-top: 16px; font-size: 14px; line-height: 1.8; color: var(--muted); }
+  .hint b { color: var(--ink); }
   .ok { color: var(--ok); } .bad { color: var(--bad); }
   h2 { margin: 6px 0 8px; font-size: 20px; }
   [hidden] { display: none !important; }
@@ -40,6 +74,7 @@
 </head>
 <body>
 <header>
+  <img src="logo.png" alt="" width="56" height="56">
   <h1>يوسف نت</h1>
   <p>كرت الإنترنت</p>
 </header>
@@ -51,11 +86,14 @@
   </div>
 
   <div class="card" id="shown" hidden>
-    <span class="pkg" id="pkg"></span>
+    <div class="band"><span>كرت الإنترنت</span><span class="pkg" id="pkg"></span></div>
+    <div class="cut"></div>
+    <div class="lb">رقم الكرت</div>
     <div class="code" id="code"></div>
-    <div class="pass" id="pass" hidden></div>
-    <button id="copy">نسخ الرقم</button>
-    <p class="muted">اتصل بشبكة يوسف نت، وفي صفحة الدخول اكتب الرقم.<br>احفظ الرقم: الرابط ما يفتح على جوال ثاني.</p>
+    <div class="pass" id="pass" hidden>كلمة المرور: <b></b></div>
+    <a class="btn go" id="go" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z"/></svg>ادخل النت بهذا الكرت</a>
+    <button class="light" id="copy">نسخ الرقم</button>
+    <div class="hint">اتصل بواي فاي <b>يوسف نت</b> أول، وبعدها اضغط «ادخل النت». لو ما فتحت الصفحة <b>طفّي بيانات الجوال</b> وجرّب ثاني.<br>احفظ الرقم: الرابط ما يفتح على جوال ثاني.</div>
   </div>
 
   <div class="card" id="message" hidden>
@@ -70,6 +108,7 @@
   // الرابط: #<الطلب> وبعد النقل من الرابط القديم #<الطلب>~<رقم الجوال> (عشان نفس الجوال يبقى نفسه)
   const hashParts = location.hash.slice(1).trim().split('~');
   const token = hashParts[0];
+  const LOGIN = 'http://172.17.0.1/index.html'; // عنوان الهوتسبوت في الراوتر (hotspot-address)
   const $ = (id) => document.getElementById(id);
   const store = (k, v) => { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); } catch (_) { v = null; } return v; };
 
@@ -97,7 +136,10 @@
   function showCard(c) {
     $('pkg').textContent = c.name || ('فئة ' + c.face_value) + (c.data_label ? ' · ' + c.data_label : '');
     $('code').textContent = c.username;
-    $('pass').hidden = !c.password; $('pass').textContent = c.password ? 'كلمة المرور: ' + c.password : '';
+    $('pass').hidden = !c.password; $('pass').querySelector('b').textContent = c.password || '';
+    // صفحة الدخول في الراوتر تعبّي الرقم وتدخل لحالها (نفس رابط ماسح الباركود qr.html). تبويب جديد: لو ما هو على الواي فاي
+    // الكرت يبقى هنا
+    $('go').href = LOGIN + '#yn-card=' + encodeURIComponent(c.username) + (c.password ? '&yn-pass=' + encodeURIComponent(c.password) : '');
     show('shown');
   }
 
@@ -131,8 +173,12 @@
   $('reveal').onclick = reveal;
   $('retry').onclick = () => show('start');
   $('copy').onclick = async () => {
-    try { await navigator.clipboard.writeText($('code').textContent); $('copy').textContent = 'انتسخ ✓'; }
-    catch (_) { $('copy').textContent = 'انسخ الرقم من فوق'; }
+    let ok = false;
+    try { await navigator.clipboard.writeText($('code').textContent); ok = true; }
+    catch (_) {
+      try { const r = document.createRange(); r.selectNodeContents($('code')); const x = getSelection(); x.removeAllRanges(); x.addRange(r); ok = document.execCommand('copy'); } catch (e) {}
+    }
+    $('copy').textContent = ok ? 'انتسخ ✓' : 'انسخ الرقم من فوق';
   };
 </script>
 </body>

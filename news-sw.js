@@ -26,7 +26,10 @@ self.addEventListener('push', (event) => {
         url = p.url || url;
       }
     } catch (e) {}
-    await self.registration.showNotification(title, { body: body.slice(0, 180), tag, lang: 'ar', dir: 'rtl', data: { url } });
+    await self.registration.showNotification(title, {
+      body: body.slice(0, 180), tag, lang: 'ar', dir: 'rtl', data: { url },
+      icon: 'icon-192.png', badge: 'badge.png', // الشعار، والأبيض الصغير في شريط الحالة
+    });
   })());
 });
 

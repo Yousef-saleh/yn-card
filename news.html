@@ -5,12 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#073449">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="يوسف نت">
 <link rel="manifest" href="news.webmanifest">
 <title>قناة يوسف نت</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- معاينة رابط القناة في الواتساب (og-news.jpg من tools/og.js)؛ رابط الخبر الواحد له معاينته من n.yousefnet.com -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="قناة يوسف نت">
+<meta property="og:description" content="عروض وسحوبات وكروت مجانية وأخبار الشبكة أول بأول.">
+<meta property="og:url" content="https://news.yousefnet.com/">
+<meta property="og:site_name" content="يوسف نت">
+<meta property="og:locale" content="ar_YE">
+<meta property="og:image" content="https://news.yousefnet.com/og-news.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* الخط من هنا مو من قوقل: الصفحات تنفتح قبل الدخول بكرت، وقوقل مقفول وقتها (الشبكة تسمح بمواقعنا بس) */
+  @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; font-display: swap; src: url(fonts/IBMPlexSansArabic-Regular.woff2) format("woff2"); }
+  @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 700; font-display: swap; src: url(fonts/IBMPlexSansArabic-Bold.woff2) format("woff2"); }
+</style>
 <style>
   /* قناة يوسف نت (update_v56): أخبار وعروض المدير، وكرت مجاني لكل جوال، وإشعارات المتصفح.
      تنفتح من صفحة الهوتسبوت (news.html?mac=...) أو برابط/QR. */
@@ -78,6 +95,7 @@
   .chat .m.a { align-self: flex-start; background: rgba(91, 194, 238, .18); }
   .chat .m.me { align-self: flex-end; background: var(--navy); color: #fff; }
   .chat .m small { display: block; opacity: .65; font-size: 11px; margin-top: 2px; }
+  .chat .m small.nosent { opacity: 1; color: #D32F2F; font-weight: bold; font-size: 12px; cursor: pointer; }
   .chat form { display: flex; gap: 6px; margin-top: 8px; }
   /* update_v86: رد، تفاعل، حذف، تثبيت، وسمة المحادثة من يوسف نت */
   .chat .msgs { border-radius: 12px; padding: 8px; }
@@ -205,18 +223,17 @@
      ونسخ الرقم، سحب بنفسجي بعدّ تنازلي، وبطاقات الفائزين بترتيب وصورة حرف وتبريكات أوضح. */
   :root { --grad: linear-gradient(135deg, #073449 0%, #0B4F6C 55%, #1C7FA6 100%);
           --draw: linear-gradient(135deg, #24135E 0%, #4527A0 50%, #7C4DFF 100%);
-          --gold: #FFC107; --r: 20px;
+          --btn: var(--grad); --gold: #FFC107; --r: 20px;
           --shadow: 0 1px 2px rgba(7,52,73,.06), 0 10px 28px rgba(7,52,73,.09); }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 28px rgba(0,0,0,.3); }
+    :root:not([data-theme="light"]) { --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 28px rgba(0,0,0,.3);
+      --btn: linear-gradient(135deg, #0E6488, #1C8FBC); } /* الزر الكحلي ما كان يبان على الخلفية المظلمة */
   }
   header { background: var(--grad); text-align: right; padding: 18px 16px 16px; border-radius: 0 0 26px 26px;
            box-shadow: 0 8px 24px rgba(7,52,73,.28); transition: padding .25s ease, border-radius .25s ease; }
   header .hd { max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
-  header .lg { flex: none; width: 50px; height: 50px; border-radius: 16px; background: rgba(255,255,255,.14);
-               box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); display: flex; align-items: center; justify-content: center;
+  header .lg { flex: none; width: 50px; height: 50px; border-radius: 15px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,.25);
                transition: width .25s, height .25s; }
-  header .lg svg { width: 30px; height: 30px; }
   header .ht { flex: 1; min-width: 0; }
   header h1 { display: flex; align-items: center; gap: 6px; font-size: 20px; letter-spacing: -.2px; }
   header h1 svg { width: 18px; height: 18px; flex: none; }
@@ -228,7 +245,6 @@
   header.sm { padding: 10px 16px; border-radius: 0 0 18px 18px; }
   header.sm p, header.sm .stats, header.sm .home { display: none; }
   header.sm .lg { width: 38px; height: 38px; border-radius: 12px; }
-  header.sm .lg svg { width: 22px; height: 22px; }
   main { padding-top: 16px; }
 
   .join, .post, .bell, .chat { border-radius: var(--r); box-shadow: var(--shadow); }
@@ -241,20 +257,18 @@
                          display: flex; align-items: center; justify-content: center; font-size: 15px; }
   .join input { border-radius: 12px; background: var(--bg); border: 1px solid var(--line); color: var(--ink); }
   .join input:focus { outline: none; border-color: var(--sky); box-shadow: 0 0 0 3px rgba(91,194,238,.25); }
-  .join #jBtn, .join #eSave { background: var(--grad); border-radius: 14px; box-shadow: 0 6px 16px rgba(7,52,73,.25); }
+  .join #jBtn, .join #eSave { background: var(--btn); border-radius: 14px; box-shadow: 0 6px 16px rgba(7,52,73,.25); }
   .join .tag { background: linear-gradient(135deg, #5BC2EE, #8FD8F5); }
   .bell { border: 0; background: linear-gradient(135deg, rgba(91,194,238,.18), rgba(91,194,238,.06)); padding: 12px 14px; }
   .bell::before { content: '🔔'; flex: none; width: 38px; height: 38px; border-radius: 12px; background: var(--card);
                   display: flex; align-items: center; justify-content: center; font-size: 19px; box-shadow: var(--shadow); }
-  .bell button { border-radius: 12px; background: var(--grad); }
+  .bell button { border-radius: 12px; background: var(--btn); }
 
   .post { animation: ynIn .4s ease both; }
   .post:nth-child(2) { animation-delay: .05s; } .post:nth-child(3) { animation-delay: .1s; }
   @keyframes ynIn { from { opacity: 0; transform: translateY(10px); } }
   .post .ph { display: flex; align-items: center; gap: 10px; padding: 14px 16px 0; }
-  .post .ph .av { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--grad);
-                  display: flex; align-items: center; justify-content: center; }
-  .post .ph .av svg { width: 22px; height: 22px; }
+  .post .ph .av { flex: none; width: 40px; height: 40px; border-radius: 12px; display: block; }
   .post .ph .who { min-width: 0; }
   .post .ph .who b { display: flex; align-items: center; gap: 4px; font-size: 14.5px; }
   .post .ph .who b svg { width: 15px; height: 15px; }
@@ -277,7 +291,7 @@
   .pb .body.clamp { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
   .pb .more { background: none; color: var(--sky); padding: 2px 0; font-size: 14px; }
   .meta { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
-  button.like, button.share { border-radius: 999px; padding: 6px 14px; background: transparent; color: var(--muted);
+  button.like, button.share { flex: none; white-space: nowrap; border-radius: 999px; padding: 6px 14px; background: transparent; color: var(--muted);
                               border: 1px solid var(--line); font-weight: 600; transition: transform .12s; }
   button.like:active, button.share:active { transform: scale(.94); }
   button.like.on { background: rgba(180,67,47,.08); }
@@ -299,7 +313,7 @@
   .free .fh small { display: block; color: var(--muted); font-size: 12.5px; }
   .free .bar { height: 8px; border-radius: 99px; background: rgba(7,52,73,.1); overflow: hidden; margin: 12px 0 2px; }
   .free .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #5BC2EE, #2E9E5B); transition: width .6s ease; }
-  .free button { border-radius: 14px; background: var(--grad); box-shadow: 0 6px 16px rgba(7,52,73,.22); }
+  .free button { border-radius: 14px; background: var(--btn); box-shadow: 0 6px 16px rgba(7,52,73,.22); }
   .free button:disabled { box-shadow: none; opacity: .55; }
   .free.tk { position: relative; text-align: center; background: linear-gradient(135deg, #0B4F6C, #1C7FA6); color: #fff; overflow: hidden; }
   .free.tk::before, .free.tk::after { content: ''; position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px;
@@ -309,6 +323,10 @@
   .free.tk .muted { color: rgba(255,255,255,.8); }
   .free.tk .code { background: rgba(255,255,255,.12); border: 2px dashed rgba(255,255,255,.55); border-radius: 12px; padding: 8px 10px; margin: 10px 0 6px;
                    font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .gonet { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; text-decoration: none; color: #fff;
+           background: linear-gradient(120deg, #0B8F5A, #0FA873); border-radius: 14px; box-shadow: 0 6px 16px rgba(6,60,40,.35); }
+  .gonet svg { width: 20px; height: 20px; flex: none; transform: scaleX(-1); }
+  .free.tk .gonet { padding: 12px 14px; margin: 10px 0; font-size: 16px; }
   .free.tk button.cp { width: auto; margin: 0 auto 6px; display: inline-flex; padding: 6px 16px; font-size: 14px; background: #fff; color: #0B4F6C; box-shadow: none; }
 
   /* السحب: بنفسجي بعدّ تنازلي */
@@ -322,7 +340,7 @@
   .free .cd span { min-width: 58px; padding: 8px 4px 6px; border-radius: 14px; background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
   .free .cd b { display: block; font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .free .cd small { font-size: 11px; opacity: .8; }
-  .free .cd.now { font-size: 16px; font-weight: 700; }
+  .free .cd.now { font-size: 16px; font-weight: 700; direction: rtl; }
   .free .ents { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; background: rgba(255,255,255,.14); border-radius: 999px; padding: 3px 12px; }
 
   /* الفائزين والتبريكات */
@@ -363,6 +381,19 @@
     :root:not([data-theme="light"]) .free .bar { background: rgba(255,255,255,.16); }
     :root:not([data-theme="light"]) .free .bar i { background: linear-gradient(90deg, #7FD3F5, #4CD07D); }
   }
+  /* برنامج الولاء (update_v130): بطاقة أختام مثل كروت المقاهي، وأكثر من 12 كرت = شريط */
+  #loy { margin-bottom: 14px; padding: 14px 16px 16px; border-radius: var(--r); color: #fff; box-shadow: 0 10px 26px rgba(122,67,0,.25);
+         background: linear-gradient(135deg, #6B3A00 0%, #A85F00 60%, #D98A12 100%); }
+  #loy .lh { display: flex; align-items: center; gap: 12px; }
+  #loy .gi { flex: none; width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; font-size: 23px; }
+  #loy b { display: block; font-size: 16.5px; line-height: 1.5; } #loy small { display: block; font-size: 12.5px; opacity: .92; line-height: 1.6; }
+  #loy .sts { display: grid; gap: 8px 6px; margin-top: 14px; }
+  #loy .sts i { justify-self: center; width: 100%; max-width: 40px; aspect-ratio: 1; border-radius: 50%; border: 2px dashed rgba(255,255,255,.5); font-style: normal;
+                display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: rgba(255,255,255,.75); }
+  #loy .sts i.on { background: #fff; border: 2px solid #fff; color: #8A4B00; }
+  #loy .sts i.on svg { width: 55%; height: 55%; } #loy .sts i.gf { font-size: 17px; }
+  #loy .bar { height: 10px; border-radius: 99px; background: rgba(255,255,255,.22); overflow: hidden; margin-top: 14px; }
+  #loy .bar i { display: block; height: 100%; border-radius: 99px; background: #fff; }
   /* ذكّرني بالسحب */
   .free.draw button.watch { width: auto; display: inline-flex; margin: 8px auto 0; padding: 7px 16px; font-size: 14px; border-radius: 999px;
                             background: rgba(255,255,255,.14); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
@@ -385,10 +416,11 @@
   #myc .mc::before { right: -9px; } #myc .mc::after { left: -9px; }
   #myc .mc .t { font-size: 13px; opacity: .85; display: flex; gap: 6px; }
   #myc .mc .t span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #myc .mc .r { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
-  #myc .mc .code { flex: 1; direction: ltr; text-align: center; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 22px; font-weight: 700;
+  #myc .mc .r { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  #myc .mc .gonet { flex: 1; padding: 8px 12px; font-size: 14.5px; border-radius: 999px; box-shadow: none; }
+  #myc .mc .code { margin-top: 6px; direction: ltr; text-align: center; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 22px; font-weight: 700;
                    letter-spacing: 1px; background: rgba(255,255,255,.12); border: 2px dashed rgba(255,255,255,.5); border-radius: 10px; padding: 4px 8px; word-break: break-all; }
-  #myc .mc button { flex: none; background: #fff; color: #0B4F6C; padding: 6px 12px; border-radius: 999px; font-size: 13px; }
+  #myc .mc button { flex: none; background: #fff; color: #0B4F6C; padding: 8px 14px; border-radius: 999px; font-size: 13.5px; }
   #myc .mc small { display: block; margin-top: 4px; font-size: 12px; opacity: .85; }
   #myc .mc.draw { background: var(--draw); } #myc .mc.gift { background: linear-gradient(135deg, #B26A00, #F5A623); }
 </style>
@@ -396,7 +428,7 @@
 <body>
 <header id="hdr">
   <div class="hd">
-    <span class="lg"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 21a1.6 1.6 0 1 0 0-3.2A1.6 1.6 0 0 0 12 21zm-4.2-4.6 1.4 1.4a4 4 0 0 1 5.6 0l1.4-1.4a6 6 0 0 0-8.4 0zM5 13.6 6.4 15a8 8 0 0 1 11.2 0l1.4-1.4a10 10 0 0 0-14 0zm-2.8-2.8 1.4 1.4a12 12 0 0 1 16.8 0l1.4-1.4a14 14 0 0 0-19.6 0z"/></svg></span>
+    <img class="lg" src="logo.png" alt="" width="50" height="50">
     <div class="ht">
       <h1>قناة يوسف نت <svg viewBox="0 0 24 24"><path fill="#5BC2EE" d="m23 12-2.4-2.8.3-3.7-3.6-.8-1.9-3.2L12 3 8.6 1.5 6.7 4.7l-3.6.8.3 3.7L1 12l2.4 2.8-.3 3.7 3.6.8 1.9 3.2L12 21l3.4 1.5 1.9-3.2 3.6-.8-.3-3.7L23 12zm-12.9 4.7-3.8-3.8 1.4-1.4 2.4 2.4 6-6 1.4 1.4-7.4 7.4z"/></svg></h1>
       <p>العروض والكروت المجانية وأخبار الشبكة</p>
@@ -414,6 +446,7 @@
         <li><span>🎁</span>كروت مجانية للأعضاء بس</li>
         <li><span>🎟️</span>سحوبات على كروت كل فترة</li>
         <li><span>⏰</span>تنبيه قبل ما يخلص كرتك (مع الإشعارات)</li>
+        <li id="loyPerk" hidden><span>🏅</span><div></div></li>
       </ul>
       <input id="jName" maxlength="40" placeholder="اسمك" autocomplete="name">
       <input id="jPhone" maxlength="16" inputmode="tel" placeholder="رقم جوالك (اختياري)" autocomplete="tel" dir="ltr">
@@ -434,6 +467,7 @@
       <button class="leave" id="eCancel" type="button" style="width:100%;margin-top:6px">إلغاء</button>
     </div>
   </div>
+  <div id="loy" hidden></div>
   <div class="chat" id="chat" hidden>
     <h3><span class="ap" id="cAp" hidden></span><span class="tt"><span id="cTitle">💬 رسائلك مع يوسف نت</span><small id="cSub" hidden></small></span><span class="pf" id="cPf" title="ملفك"></span></h3>
     <div class="pin" id="cPin"></div>
@@ -559,7 +593,7 @@
   }
   let me = null; // عضو القناة (news_me)
   // ملف المدير (update_v96): اسمه وصورته في رأس الرسائل وعلى ردوده؛ قبل v96 يبقى "يوسف نت"
-  // v97: السطر تحت اسمه و"متصل الحين" (تطبيقه مفتوح)، يتجدد كل دقيقة والصفحة ظاهرة
+  // v97: السطر تحت اسمه و"متصل الآن" (تطبيقه مفتوح)، يتجدد كل دقيقة والصفحة ظاهرة
   let adminName = 'يوسف نت', adminAvUrl = '';
   async function loadAdminProfile(first) {
     try {
@@ -573,7 +607,7 @@
         ap.onclick = () => window.open(im.src, '_blank');
       }
       const sub = document.getElementById('cSub'); sub.textContent = '';
-      if (p.online) { sub.appendChild(document.createElement('i')); sub.appendChild(document.createTextNode('متصل الحين')); }
+      if (p.online) { sub.appendChild(document.createElement('i')); sub.appendChild(document.createTextNode('متصل الآن')); }
       else if (p.status) sub.textContent = p.status;
       sub.hidden = !sub.textContent;
     } catch (e) {}
@@ -581,21 +615,33 @@
   setTimeout(() => loadAdminProfile(true), 0);
   setInterval(() => { if (document.visibilityState === 'visible' && !document.getElementById('chat').hidden) loadAdminProfile(false); }, 60000);
   async function rpc(fn, body) {
-    const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
-      method: 'POST',
-      headers: { 'apikey': ANON_KEY, 'Authorization': 'Bearer ' + ANON_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    });
-    if (!r.ok) throw new Error(await r.text());
-    const t = await r.text(); // دالة بدون رد (void) ممكن يرجع فاضي
-    return t ? JSON.parse(t) : null;
+    // 20 ثانية بالكثير: طلب معلّق على نت ضعيف كان يوقف اللي بعده
+    const ac = window.AbortController ? new AbortController() : null, tm = ac && setTimeout(() => ac.abort(), 20000);
+    try {
+      const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
+        method: 'POST',
+        headers: { 'apikey': ANON_KEY, 'Authorization': 'Bearer ' + ANON_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body), signal: ac ? ac.signal : undefined,
+      });
+      if (!r.ok) throw Object.assign(new Error(await r.text()), { status: r.status });
+      const t = await r.text(); // دالة بدون رد (void) ممكن يرجع فاضي
+      return t ? JSON.parse(t) : null;
+    } finally { clearTimeout(tm); }
   }
+  // النت أو السيرفر متعطّل (يحاول الطابور لحاله)، مو رفض
+  const netErr = (e) => !e.status || e.status >= 500 || e.status === 404 || e.status === 408 || e.status === 429;
+  // الكيبورد العربي يكتب ٧٧٩، والسيرفر ياخذ 0-9 بس: يتحوّل وهو يكتب (كان الرقم يضيع أو الطلب ينرفض)
+  const digits = (s) => s.replace(/[\u0660-\u0669]/g, (c) => c.charCodeAt(0) - 0x0660).replace(/[\u06F0-\u06F9]/g, (c) => c.charCodeAt(0) - 0x06F0);
+  document.querySelectorAll('input[inputmode=tel]').forEach((i) => i.addEventListener('input', () => {
+    const v = digits(i.value); if (v === i.value) return;
+    const p = i.selectionStart; i.value = v; try { i.setSelectionRange(p, p); } catch (e) {}
+  }));
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const when = (t) => new Date(t).toLocaleString('ar', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
   // «قبل 5 دقايق» للأخبار الجديدة، وإلا التاريخ
   const ago = (t) => {
     const m = Math.floor((Date.now() - new Date(t).getTime()) / 60000);
-    if (m < 1) return 'الحين';
+    if (m < 1) return 'الآن';
     if (m < 60) return 'قبل ' + m + (m <= 10 ? ' دقايق' : ' دقيقة');
     const h = Math.floor(m / 60);
     if (h < 24) return 'قبل ' + (h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : h + (h <= 10 ? ' ساعات' : ' ساعة'));
@@ -604,18 +650,27 @@
     return when(t);
   };
   const svg = (h) => { const s = document.createElement('span'); s.innerHTML = h; return s.firstChild; };
-  const LOGO_SVG = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 21a1.6 1.6 0 1 0 0-3.2A1.6 1.6 0 0 0 12 21zm-4.2-4.6 1.4 1.4a4 4 0 0 1 5.6 0l1.4-1.4a6 6 0 0 0-8.4 0zM5 13.6 6.4 15a8 8 0 0 1 11.2 0l1.4-1.4a10 10 0 0 0-14 0zm-2.8-2.8 1.4 1.4a12 12 0 0 1 16.8 0l1.4-1.4a14 14 0 0 0-19.6 0z"/></svg>';
+  const LOGIN_SVG = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z"/></svg>';
   const VERIFIED_SVG = '<svg viewBox="0 0 24 24"><path fill="#5BC2EE" d="m23 12-2.4-2.8.3-3.7-3.6-.8-1.9-3.2L12 3 8.6 1.5 6.7 4.7l-3.6.8.3 3.7L1 12l2.4 2.8-.3 3.7 3.6.8 1.9 3.2L12 21l3.4 1.5 1.9-3.2 3.6-.8-.3-3.7L23 12zm-12.9 4.7-3.8-3.8 1.4-1.4 2.4 2.4 6-6 1.4 1.4-7.4 7.4z"/></svg>';
   function copyText(t) {
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).then(() => true, () => false);
     try { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return Promise.resolve(ok); }
     catch (e) { return Promise.resolve(false); }
   }
+  // «ادخل النت بهذا الكرت»: صفحة الدخول في الراوتر تعبّي الرقم وتدخل لحالها (نفس رابط ماسح الباركود qr.html وصفحة الكرت).
+  // تبويب جديد: لو ما هو على الواي فاي القناة تبقى هنا
+  const LOGIN = (/^http:\/\/(\d{1,3}\.){3}\d{1,3}\/$/.test(home) ? home : 'http://172.17.0.1/') + 'index.html';
+  function goBtn(c, text) {
+    const a = el('a', 'gonet'); a.target = '_blank'; a.rel = 'noopener';
+    a.href = LOGIN + '#yn-card=' + encodeURIComponent(c.username) + (c.password ? '&yn-pass=' + encodeURIComponent(c.password) : '');
+    a.appendChild(svg(LOGIN_SVG)); a.appendChild(document.createTextNode(text));
+    return a;
+  }
   // العدّ التنازلي للسحب (كل ثانية، للظاهر بس)
   function cdFill(c) {
     const left = new Date(c.dataset.at).getTime() - Date.now();
     if (left <= 0) {
-      c.className = 'cd now'; c.textContent = '🎲 يتم السحب الحين…'; delete c.dataset.at;
+      c.className = 'cd now'; c.textContent = '🎲 يتم السحب الآن…'; delete c.dataset.at;
       // السحب يصير خلال دقايق (pg_cron كل 5): نحدّث كل دقيقة لين تطلع النتيجة
       if (!cdReload) cdReload = setTimeout(checkDrawn, 60000);
       return;
@@ -648,7 +703,7 @@
     cdReload = setTimeout(checkDrawn, 60000);
   }
   let watching = null; // السحوبات اللي طالب فيها تذكير (من السيرفر، news_my_watch)
-  const entsText = (n) => '👥 ' + n + (n === 1 ? ' مشترك' : ' مشتركين');
+  const entsText = (n) => '👥 ' + n + (n >= 2 && n <= 10 ? ' مشتركين' : ' مشترك');
   // عدد المشتركين يتحدّث لحاله (بطلب يوسف: كان لازم يحدّث الصفحة): كل 15 ثانية والصفحة ظاهرة وفيه سحب ما صار،
   // نسأل عن السحوبات بس ونبدّل الرقم مكانه (بدون ما تنرسم الصفحة وتضيع مكانك)، ولو انسحب ترجع تنرسم بالنتيجة
   // كل 15 ثانية لو فيه سحب خلال ساعة، وإلا كل دقيقة (مراجعة: مئات الزباين فاتحين القناة = طلبات كثير على السيرفر)
@@ -685,9 +740,10 @@
       box.appendChild(el('div', 'code', p.my_card.username));
       const cp = el('button', 'cp', '📋 نسخ الرقم'); cp.type = 'button';
       cp.onclick = async () => { cp.textContent = (await copyText(p.my_card.username)) ? '✅ انسخ' : 'انسخه يدوي'; setTimeout(() => { cp.textContent = '📋 نسخ الرقم'; }, 1800); };
-      box.appendChild(cp);
       if (p.my_card.password) box.appendChild(el('div', 'muted', 'كلمة المرور: ' + p.my_card.password));
-      box.appendChild(el('div', 'muted', 'ادخل فيه من صفحة شبكة يوسف نت'));
+      box.appendChild(goBtn(p.my_card, 'ادخل النت بهذا الكرت'));
+      box.appendChild(cp);
+      box.appendChild(el('div', 'muted', 'لازم تكون متصل بواي فاي يوسف نت'));
       return box;
     }
     const fh = el('div', 'fh');
@@ -927,11 +983,11 @@
     list.innerHTML = '';
     lastPosts = posts;
     stats(posts);
-    if (!posts.length) { const e = el('div', 'empty'); e.appendChild(el('span', 'ei', '📭')); e.appendChild(document.createTextNode('ما فيه أخبار لين الحين، فعّل الإشعارات ويوصلك أول عرض')); list.appendChild(e); return; }
+    if (!posts.length) { const e = el('div', 'empty'); e.appendChild(el('span', 'ei', '📭')); e.appendChild(document.createTextNode('ما فيه أخبار حتى الآن، فعّل الإشعارات ويوصلك أول عرض')); list.appendChild(e); return; }
     for (const p of posts) {
       const card = el('article', 'post'); card.id = 'p' + p.id;
       const ph = el('div', 'ph');
-      const av = el('span', 'av'); av.appendChild(svg(LOGO_SVG)); ph.appendChild(av);
+      const av = el('img', 'av'); av.src = 'logo.png'; av.alt = ''; av.width = av.height = 40; ph.appendChild(av);
       const who = el('div', 'who'), wb = el('b', '', 'يوسف نت'); wb.appendChild(svg(VERIFIED_SVG)); who.appendChild(wb);
       who.appendChild(el('small', '', ago(p.at))); ph.appendChild(who);
       const d = draws[p.id];
@@ -995,7 +1051,7 @@
     list.innerHTML = '';
     if (!cards || !cards.length) {
       const e = el('div', 'empty'); e.appendChild(el('span', 'ei', '🎟️'));
-      e.appendChild(document.createTextNode('لين الحين ما أخذت كروت. اشترك في السحوبات وخذ من العروض المجانية'));
+      e.appendChild(document.createTextNode('حتى الآن ما أخذت كروت. اشترك في السحوبات وخذ من العروض المجانية'));
       list.appendChild(e); return;
     }
     for (const c of cards) {
@@ -1004,10 +1060,11 @@
       t.appendChild(el('b', '', c.gift ? '🎁 هدية' : c.draw ? '🏆 سحب' : '🎉 عرض'));
       t.appendChild(el('span', '', c.title || 'عرض انتهى'));
       m.appendChild(t);
-      const r = el('div', 'r'); r.appendChild(el('div', 'code', c.username));
+      m.appendChild(el('div', 'code', c.username));
+      const r = el('div', 'r');
       const cp = el('button', '', '📋 نسخ'); cp.type = 'button';
-      cp.onclick = async () => { cp.textContent = (await copyText(c.username)) ? '✅' : '—'; setTimeout(() => { cp.textContent = '📋 نسخ'; }, 1500); };
-      r.appendChild(cp); m.appendChild(r);
+      cp.onclick = async () => { cp.textContent = (await copyText(c.username)) ? '✅ انتسخ' : 'انسخه يدوي'; setTimeout(() => { cp.textContent = '📋 نسخ'; }, 1500); };
+      r.appendChild(goBtn(c, 'ادخل النت')); r.appendChild(cp); m.appendChild(r);
       m.appendChild(el('small', '', (c.password ? 'كلمة المرور: ' + c.password + ' · ' : '') + (c.claimed_at ? 'أخذته ' + ago(c.claimed_at) : '')));
       list.appendChild(m);
     }
@@ -1207,8 +1264,36 @@
     document.getElementById('jEdit').hidden = true;
     if (me) document.getElementById('jHello').textContent = 'أهلاً ' + me.name;
   }
+  // ---------- الولاء (update_v130): كم كرت جمع وكم باقي للهدية؛ مطفي أو قبل v130 = ما يطلع شي ----------
+  async function loadLoyalty() {
+    const box = document.getElementById('loy'), perk = document.getElementById('loyPerk');
+    let r = null; try { r = await rpc('loyalty_me', { p_device: dev }); } catch (e) { return; }
+    const n = r && Number(r.every) || 0, word = n + (n <= 10 ? ' كروت' : ' كرت');
+    perk.hidden = !n; perk.querySelector('div').textContent = 'كل ' + word + ' تشتريها، لك كرت هدية';
+    box.hidden = !n || !r.member; box.innerHTML = ''; if (box.hidden) return;
+    const have = r.have == null ? null : Math.min(Number(r.have) || 0, n), left = n - have;
+    const h = el('div', 'lh'), t = el('div'); h.appendChild(el('span', 'gi', '🎁')); h.appendChild(t); box.appendChild(h);
+    if (have === null) {
+      // العضو اللي انضم من رابط القناة: ما نعرف جواله لين يفتحها من صفحة الشبكة
+      t.appendChild(el('b', '', 'كل ' + word + ' تشتريها، لك كرت هدية'));
+      t.appendChild(el('small', '', 'افتح القناة مرة وحدة من زر «العروض والسحوبات» في صفحة دخول الشبكة عشان نحسب كروتك'));
+      return;
+    }
+    t.appendChild(el('b', '', left <= 0 ? 'كمّلت ' + word + ' 🎉 هديتك في الطريق'
+      : 'باقي لك ' + (left === 1 ? 'كرت واحد' : left === 2 ? 'كرتين' : left + (left <= 10 ? ' كروت' : ' كرت')) + ' وتاخذ كرت هدية'));
+    t.appendChild(el('small', '', left <= 0 ? 'تطلع لك في «كروتي» خلال دقايق' : 'كل كرت تشتريه وتدخل به من هالجوال ينحسب لك'));
+    if (n > 12) { const b = el('div', 'bar'), i = el('i'); i.style.width = Math.round(100 * have / n) + '%'; b.appendChild(i); box.appendChild(b); return; }
+    const s = el('div', 'sts'); s.style.gridTemplateColumns = 'repeat(' + (n <= 6 ? n : Math.ceil(n / 2)) + ', 1fr)';
+    s.setAttribute('role', 'img'); s.setAttribute('aria-label', have + ' من ' + n);
+    for (let k = 1; k <= n; k++) {
+      const i = el('i', (k <= have ? 'on' : '') + (k === n ? ' gf' : ''));
+      if (k <= have) i.innerHTML = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>'; else i.textContent = k === n ? '🎁' : k;
+      s.appendChild(i);
+    }
+    box.appendChild(s);
+  }
   document.getElementById('jBtn').onclick = async () => {
-    const name = document.getElementById('jName').value.trim(), phone = document.getElementById('jPhone').value.trim();
+    const name = document.getElementById('jName').value.trim(), phone = digits(document.getElementById('jPhone').value.trim());
     const err = document.getElementById('jErr');
     if (!name) { err.textContent = 'اكتب اسمك'; return; }
     // الإشعارات لازم قبل الانضمام (إلا الآيفون من المتصفح: ما يدعمها إلا من الشاشة الرئيسية)
@@ -1222,7 +1307,7 @@
       const r = await rpc('news_join', { p_device: dev, p_name: name, p_phone: phone || null, p_mac: mac || null,
         p_ua: String(navigator.userAgent || '').slice(0, 300) });
       if (!r.ok) { err.textContent = r.error === 'phone' ? 'رقم الجوال غلط' : 'ما قدرنا نضيفك، جرّب بعد شوي'; return; }
-      me = { name: r.name, phone: r.phone }; err.textContent = ''; showMe(); load();
+      me = { name: r.name, phone: r.phone }; err.textContent = ''; showMe(); load(); loadLoyalty();
       const st = await pushState(); showBell(st); checkGate(st);
     } catch (e) { err.textContent = 'تأكد إنك متصل بالنت وجرّب مرة ثانية'; }
   };
@@ -1237,7 +1322,7 @@
   }
   document.getElementById('eCancel').onclick = () => showMe();
   document.getElementById('eSave').onclick = async () => {
-    const name = document.getElementById('eName').value.trim(), phone = document.getElementById('ePhone').value.trim();
+    const name = document.getElementById('eName').value.trim(), phone = digits(document.getElementById('ePhone').value.trim());
     const err = document.getElementById('eErr');
     if (!name) { err.textContent = 'اكتب اسمك'; return; }
     try {
@@ -1254,7 +1339,7 @@
     try {
       try { await rpc('news_leave', { p_device: dev, p_reason: reason || null, p_note: note || null }); }
       catch (e) { await rpc('news_leave', { p_device: dev }); } // قبل v116: بدون السبب
-      me = null; showMe(); checkGate(); load();
+      me = null; showMe(); checkGate(); load(); loadLoyalty();
       return true;
     } catch (e) { alert('تأكد إنك متصل بالنت وجرّب مرة ثانية'); return false; }
   }
@@ -1281,7 +1366,36 @@
   // نفس ألوان التطبيق (app/lib/chat_themes.dart): [الخلفية، فقاعتي، فقاعة يوسف نت، النص، الوقت]
   const THEMES = {"default":["#EFEAE2","#D9FDD3","#FFFFFF","#111B21","#667781"],"sky":["#E3F2FD","#BBDEFB","#FFFFFF","#0D2A3A","#5E7A8C"],"mint":["#E0F2F1","#B2DFDB","#FFFFFF","#103030","#5B7A78"],"rose":["#FCE4EC","#F8BBD0","#FFFFFF","#3A1020","#8C5E6E"],"sand":["#F5EBDD","#FFE0B2","#FFFFFF","#3A2A10","#8C7A5E"],"brand":["#E8EEF1","#5BC2EE","#FFFFFF","#073449","#4F6B78"],"night":["#0B141A","#144D37","#1F2C34","#E9EDEF","#8696A0"]};
   const EMO = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
-  let chatRev = null, chatMsgs = [], chatLegacy = false, replyTo = null, pinIdx = 0, chatTheme = null;
+  let chatRev = null, chatMsgs = [], chatLoaded = false, chatEnd = true, sentAt = 0, replyTo = null, pinIdx = 0, chatTheme = null;
+  // طابور الإرسال: نفس الكود بالحرف في «راسلنا» (app/lib/hotspot_chat.dart) والموقع (test/chat_outbox_test.dart يقارنهم)
+function ynOutbox(h){
+var q=[],busy=false,tm=null,got={},WAIT=[3000,8000,15000],k;
+try{var old=JSON.parse(localStorage.getItem(h.key)||'[]');for(k=0;k<old.length;k++)if(new Date()-new Date(old[k].at)<864e5){old[k].st=2;old[k].tries=0;old[k].id=0;q.push(old[k]);}}catch(e){}
+function draw(){try{var a=[],i;for(i=0;i<q.length;i++)if(q[i].st!==1)a.push({text:q[i].text,reply:q[i].reply,more:q[i].more,at:q[i].at,after:q[i].after,no:q[i].no});
+if(a.length)localStorage.setItem(h.key,JSON.stringify(a));else localStorage.removeItem(h.key);}catch(e){}h.draw();}
+function top(){var x=0,a=h.msgs(),i;for(i=0;i<a.length;i++)if(a[i].id>x)x=a[i].id;return x;}
+function first(){for(var i=0;i<q.length;i++)if(q[i].st===0)return q[i];return null;}
+function has(o){for(var i=0;i<q.length;i++)if(q[i]===o)return true;return false;}
+function drop(o){for(var i=q.length-1;i>=0;i--)if(q[i]===o)q.splice(i,1);}
+function lose(){for(var i=0;i<q.length;i++)if(q[i].st===0)q[i].st=2;}
+function mark(o,id){got[id]=1;for(var i=q.length-1;i>=0&&q[i]!==o;i--)if(!(q[i].after>=id))q[i].after=id;}
+function settle(){var a=h.msgs(),mx=top(),i,j;for(i=0;i<q.length;i++){var o=q[i],hit=o.st===1&&mx>=o.id;
+for(j=0;j<a.length&&!hit&&o.st!==1&&o.after!==null;j++){var m=a[j];if(!m.admin&&!m.mk&&!m.deleted&&m.id>o.after&&!got[m.id]&&String(m.text).trim()===o.text){mark(o,m.id);hit=true;}}
+if(hit){q.splice(i,1);i--;}}}
+function miss(o){o.tries++;if(o.tries>WAIT.length){lose();h.lost();}else{clearTimeout(tm);tm=setTimeout(next,WAIT[o.tries-1]);}draw();}
+function go(o){if(!has(o)){busy=false;draw();next();return;}
+h.send(o,function(r,net){busy=false;if(!has(o)){next();return;}
+if(r&&r.ok){o.st=1;o.id=r.id;mark(o,r.id);draw();h.sent(r);next();return;}
+if(net){miss(o);return;}
+o.st=2;o.no=true;if(h.refused(r,o))lose();draw();next();});}
+function next(){if(busy)return;var o=first();if(!o)return;clearTimeout(tm);busy=true;
+if(!o.tries&&o.after!==null){go(o);return;}
+h.fresh(function(ok){if(!ok){busy=false;if(has(o))miss(o);else next();return;}settle();go(o);});}
+return{items:function(){return q;},
+push:function(t,reply,more){q.push({text:t,reply:reply||null,more:more||{},at:new Date().toISOString(),after:h.loaded()?top():null,st:0,tries:0,id:0,no:false});draw();next();},
+read:function(){for(var i=0;i<q.length;i++)if(q[i].after===null)q[i].after=top();settle();},
+retry:function(net){for(var i=0;i<q.length;i++)if(q[i].st===2&&!(net&&q[i].no)){q[i].st=0;q[i].tries=q[i].no?0:1;q[i].no=false;}draw();next();},
+remove:function(o){drop(o);draw();}};}
   const hidKey = 'yn-news-chat-hid';
   const hiddenIds = () => new Set((localStorage.getItem(hidKey) || '').split(',').filter(Boolean));
   function hideMsg(id) { const a = [...hiddenIds(), String(id)].slice(-300); localStorage.setItem(hidKey, a.join(',')); }
@@ -1290,7 +1404,6 @@
   function closeMenu() { menu.style.display = 'none'; menu.innerHTML = ''; }
   function menuItem(card, label, fn, cls) { const it = el('div', 'it' + (cls ? ' ' + cls : ''), label); it.onclick = () => { closeMenu(); fn(); }; card.appendChild(it); }
   function openMenu(m) {
-    if (chatLegacy) return;
     menu.innerHTML = ''; const card = el('div', 'cd');
     if (!m.deleted) {
       const er = el('div', 'er');
@@ -1323,7 +1436,7 @@
     d.addEventListener('touchmove', (ev) => {
       const t = ev.touches[0], mx = t.clientX - x0, my = t.clientY - y0;
       if (Math.abs(mx) > 8 || Math.abs(my) > 8) cl();
-      if (!m.deleted && !chatLegacy && (sw || (Math.abs(mx) > Math.abs(my) && Math.abs(mx) > 10))) {
+      if (!m.deleted && (sw || (Math.abs(mx) > Math.abs(my) && Math.abs(mx) > 10))) {
         sw = true; dx = Math.max(-90, Math.min(90, mx)); d.style.transform = `translateX(${dx}px)`; if (ev.cancelable) ev.preventDefault();
       }
     }, { passive: false });
@@ -1439,7 +1552,7 @@ function vcCheck(){if(vcStop&&(!vcCur||!document.documentElement.contains(vcCur)
       const c = el('div', 'ai'), im = el('img'); im.src = urls[i]; im.loading = 'lazy'; c.appendChild(im);
       if (i === 3 && g.length > 4) c.appendChild(el('span', 'more', '+' + (g.length - 4)));
       c.onclick = () => { if (document.getElementById('cMenu').style.display !== 'flex') gallery(urls, i); }; // الضغطة المطوّلة فتحت القائمة
-      if (!chatLegacy) hold(c, m); // ضغطة مطوّلة على الصورة = قائمتها (تفاعل، رد، حذف عندي)
+      hold(c, m); // ضغطة مطوّلة على الصورة = قائمتها (تفاعل، رد، حذف عندي)
       box.appendChild(c);
     });
     d.appendChild(box);
@@ -1451,13 +1564,14 @@ function vcCheck(){if(vcStop&&(!vcCur||!document.documentElement.contains(vcCur)
   }
   function renderChat() {
     const t = THEMES[chatTheme] || THEMES.default, hid = hiddenIds(), list = document.getElementById('cMsgs');
+    // طالع يقرا القديم: ما ننزّله لآخرها مع كل رسالة
+    const end = chatEnd || list.scrollHeight - list.scrollTop - list.clientHeight < 60; chatEnd = false;
     list.style.background = t[0]; list.innerHTML = '';
     const pins = [];
     for (const m of chatMsgs) if (!hid.has(String(m.id)) && m.pinned && !m.deleted) pins.push(m);
-    for (const m of groupAlbums(chatLegacy ? chatMsgs : chatMsgs.filter((x) => !hid.has(String(x.id))))) {
+    for (const m of groupAlbums(chatMsgs.filter((x) => !hid.has(String(x.id))))) {
       if (Array.isArray(m)) { list.appendChild(albumEl(m, t)); continue; }
-      if (hid.has(String(m.id))) continue;
-      const text = chatLegacy ? m.body : (m.deleted ? '🚫 انحذفت هذي الرسالة' : m.text);
+      const text = m.deleted ? '🚫 انحذفت هذي الرسالة' : m.text;
       const d = el('div', 'm ' + (m.admin ? 'a' : 'me'));
       d.style.background = m.admin ? t[2] : t[1]; d.style.color = t[3];
       if (m.reply) {
@@ -1480,45 +1594,73 @@ function vcCheck(){if(vcStop&&(!vcCur||!document.documentElement.contains(vcCur)
       const sm = el('small', '', (m.pinned ? '📌 ' : '') + (m.admin ? adminName + ' · ' : '') + (m.ed && !m.deleted ? 'معدّلة · ' : '') + when(m.at)); sm.style.color = t[4]; d.appendChild(sm);
       const rs = [m.ra, m.ru].filter(Boolean);
       if (rs.length) { d.appendChild(el('em', '', rs.join(' '))); d.classList.add('rx'); }
-      if (!chatLegacy) hold(d, m);
+      hold(d, m);
+      list.appendChild(d);
+    }
+    // اللي في الطابور: 🕒 لين تنرسل، والفاشلة «ما انرسلت، اضغط» ونصها يبقى
+    for (const o of out.items()) {
+      const d = el('div', 'm me'); d.style.background = t[1]; d.style.color = t[3];
+      if (o.reply) {
+        const q = el('span', 'q' + (o.reply.admin ? ' a' : ''));
+        q.appendChild(el('b', '', o.reply.admin ? adminName : 'أنت')); q.appendChild(document.createTextNode(o.reply.text)); d.appendChild(q);
+      }
+      d.appendChild(el('span', '', o.text));
+      const sm = el('small', o.st === 2 ? 'nosent' : '', o.st === 2 ? 'ما انرسلت، اضغط' : when(o.at) + (o.st === 0 ? ' 🕒' : '')); if (o.st !== 2) sm.style.color = t[4]; d.appendChild(sm);
+      if (o.st === 0) d.style.opacity = '.75';
+      if (o.st === 2) d.onclick = () => outMenu(o);
       list.appendChild(d);
     }
     const pin = document.getElementById('cPin');
     if (pins.length) { const p = pins[pinIdx % pins.length]; pin.textContent = '📌 ' + (pins.length > 1 ? `${pinIdx % pins.length + 1}/${pins.length} ` : '') + p.text; pin.style.display = 'block'; }
     else pin.style.display = 'none';
-    list.scrollTop = list.scrollHeight;
+    if (end) list.scrollTop = list.scrollHeight;
     vcCheck();
   }
   document.getElementById('cPin').onclick = () => { pinIdx++; renderChat(); };
+  // ترجع false لو النت مقطوع (كانت أول مرة ينقطع فيها تحوّل المحادثة للشكل القديم بدون رد ولا تفاعل لين تتحدّث الصفحة)
+  let chatReq = 0, chatDone = 0; // رد سؤال أقدم وصل متأخر ما يمسح الأحدث
   async function loadChat() {
-    if (!me) { document.getElementById('chat').hidden = true; return; }
-    let r;
-    try { r = await rpc('news_chat', chatLegacy ? { p_device: dev } : { p_device: dev, p_v: 1 }); }
-    catch (e) {
-      if (!chatLegacy) { chatLegacy = true; return loadChat(); } // قبل v86
-      return; // قبل v58
-    }
-    const msgs = Array.isArray(r) ? r : (r.msgs || []);
-    const box = document.getElementById('chat');
-    if (!msgs.length) { box.hidden = true; return; }
+    if (!me) { document.getElementById('chat').hidden = true; return true; }
+    const n = ++chatReq; let r;
+    try { r = await rpc('news_chat', { p_device: dev, p_v: 1 }); } catch (e) { return false; }
+    if (n < chatDone) return true;
+    chatDone = n;
+    const msgs = (r && r.msgs) || [], box = document.getElementById('chat');
+    chatLoaded = true;
+    if (!msgs.length) { box.hidden = true; return true; }
     box.hidden = false;
-    const rev = Array.isArray(r) ? msgs[msgs.length - 1].id : r.rev;
-    if (rev === chatRev) return;
-    chatRev = rev; chatMsgs = msgs; chatTheme = Array.isArray(r) ? null : (r.theme || null);
-    renderChat();
-    if (location.hash === '#chat') box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (r.rev === chatRev) return true;
+    const first = chatRev === null && !chatMsgs.length;
+    chatRev = r.rev; chatMsgs = msgs; chatTheme = r.theme || null;
+    out.read(); renderChat();
+    if (first && location.hash === '#chat') box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return true;
   }
-  document.getElementById('cForm').onsubmit = async (ev) => {
+  const chatWhy = (e) => ({ too_many: 'أرسلت كثير، انتظر شوي', blocked: 'ما تقدر ترسل', invalid: 'الرسالة طويلة أو فاضية' }[e] || 'ما انرسلت، جرّب مرة ثانية');
+  const out = ynOutbox({
+    key: 'yn-news-out', msgs: () => chatMsgs, loaded: () => chatLoaded, draw: () => renderChat(),
+    fresh: (cb) => { chatRev = null; loadChat().then(cb); },
+    sent: () => { document.getElementById('cErr').textContent = ''; chatRev = null; loadChat(); },
+    lost: () => { document.getElementById('cErr').textContent = 'ما وصلت: تأكد إنك متصل بالنت'; },
+    refused: (r) => { const e = r && r.error; document.getElementById('cErr').textContent = chatWhy(e); return e === 'too_many' || e === 'blocked'; },
+    send: (o, cb) => rpc('news_chat_send', { p_device: dev, p_text: o.text, p_reply: o.reply ? o.reply.id : null })
+      .then((r) => cb(r, false), (e) => cb(null, netErr(e))),
+  });
+  window.addEventListener('online', () => out.retry(true));
+  function outMenu(o) {
+    menu.innerHTML = ''; const card = el('div', 'cd');
+    menuItem(card, 'إعادة الإرسال', () => { document.getElementById('cErr').textContent = ''; out.retry(); });
+    menuItem(card, 'نسخ', () => copyText(o.text)); menuItem(card, 'حذف', () => out.remove(o), 'dl');
+    menu.appendChild(card); menu.style.display = 'flex';
+  }
+  // الحقل يفضى على طول والرسالة تطلع بساعة: كان ينتظر الرد، فضغطتين = رسالتين، واللي يكتبه وهو ينتظر ينمسح
+  document.getElementById('cForm').onsubmit = (ev) => {
     ev.preventDefault();
-    const inp = document.getElementById('cText'), err = document.getElementById('cErr'), text = inp.value.trim();
+    const inp = document.getElementById('cText'), text = inp.value.trim(), q = replyTo;
     if (!text) return;
-    try {
-      const body = { p_device: dev, p_text: text };
-      if (!chatLegacy && replyTo) body.p_reply = replyTo.id;
-      const r = await rpc('news_chat_send', body);
-      if (!r.ok) { err.textContent = r.error === 'too_many' ? 'أرسلت كثير، انتظر شوي' : r.error === 'blocked' ? 'ما تقدر ترسل' : 'ما انرسلت، جرّب مرة ثانية'; return; }
-      inp.value = ''; inp.dispatchEvent(new Event('input')); err.textContent = ''; replyTo = null; showReply(); chatRev = null; loadChat();
-    } catch (e) { err.textContent = 'تأكد إنك متصل بالنت وجرّب مرة ثانية'; }
+    inp.value = ''; inp.dispatchEvent(new Event('input'));
+    document.getElementById('cErr').textContent = ''; replyTo = null; showReply(); chatEnd = true;
+    out.push(text, q); sentAt = Date.now();
   };
   // ---------- صور ورسائل صوتية (update_v87): ترتفع لـ chat/n/<الجهاز>/ وبعدين chat_send_media ----------
   const FILE = SUPABASE_URL + '/storage/v1/object/public/chat/';
@@ -1540,13 +1682,12 @@ function vcCheck(){if(vcStop&&(!vcCur||!document.documentElement.contains(vcCur)
   // ترجع true لو انرسلت (عشان أكثر من صورة توقف عند أول فشل)؛ tag: «2/5»
   async function sendMedia(blob, ext, mime, kind, secs, fname, tag) {
     const err = document.getElementById('cErr');
-    if (chatLegacy) { err.textContent = 'إرسال الملفات يحتاج تحديث من يوسف نت'; return false; }
     err.textContent = (kind === 'voice' ? 'يرسل الرسالة الصوتية' : kind === 'file' ? 'يرسل الملف' : 'يرسل الصورة') + (tag ? ' ' + tag : '') + '…';
     try {
       const path = await putFile(blob, ext, mime);
       const r = await rpc('chat_send_media', { p_device: dev, p_path: path, p_kind: kind, p_secs: secs || null, p_news: true, p_reply: replyTo ? replyTo.id : null, p_file: fname || null });
-      if (!r.ok) { err.textContent = r.error === 'too_many' ? 'أرسلت كثير، انتظر شوي' : r.error === 'blocked' ? 'ما تقدر ترسل' : 'ما انرسلت، جرّب مرة ثانية'; return false; }
-      err.textContent = ''; replyTo = null; showReply(); chatRev = null; loadChat(); return true;
+      if (!r.ok) { err.textContent = chatWhy(r.error); return false; }
+      err.textContent = ''; replyTo = null; showReply(); chatRev = null; chatEnd = true; loadChat(); return true;
     } catch (e) {
       err.textContent = e.message === 'limit' ? 'وصلت حد الصور والملفات: جرّب بعد شوي' : 'ما ارتفع الملف: تأكد إنك متصل بالنت وجرّب مرة ثانية';
       return false;
@@ -1568,7 +1709,6 @@ function vcCheck(){if(vcStop&&(!vcCur||!document.documentElement.contains(vcCur)
     } catch (e) { err.textContent = 'تأكد إنك متصل بالنت وجرّب مرة ثانية'; }
   }
   cPf.onclick = () => {
-    if (chatLegacy) return;
     menu.innerHTML = ''; const card = el('div', 'cd');
     card.appendChild(el('div', 'it tt', 'ملفك عند يوسف نت'));
     const av = el('div', 'av'); drawPf(av); card.appendChild(av);
@@ -1707,7 +1847,7 @@ function vcCheck(){if(vcStop&&(!vcCur||!document.documentElement.contains(vcCur)
   const lockRec = () => { if (mr) recUI('lock'); };
   let micHold = null;
   cMic.addEventListener('pointerdown', async (e) => {
-    if (mr) return;
+    if (mr || Date.now() - sentAt < 600) return; // ضغطتين على الإرسال: المايك طلع مكانه وما نبيه يسجّل
     e.preventDefault();
     try { cMic.setPointerCapture(e.pointerId); } catch (err) {}
     const h = micHold = { x: e.clientX, y: e.clientY, done: false, released: false, long: false, started: false };
@@ -1751,7 +1891,7 @@ function vcCheck(){if(vcStop&&(!vcCur||!document.documentElement.contains(vcCur)
   setInterval(() => { if (!document.hidden) loadChat(); }, 15000);
   window.addEventListener('hashchange', () => { chatRev = null; loadChat(); });
 
-  devReady.then(() => rpc('news_me', { p_device: dev, p_mac: mac || null })).then((m) => { me = m; showMe(); loadChat();
+  devReady.then(() => rpc('news_me', { p_device: dev, p_mac: mac || null })).then((m) => { me = m; showMe(); loadLoyalty(); loadChat();
     pushState().then((st) => { showBell(st); checkGate(st); }).catch(() => {}); }).catch(() => {}).finally(load);
   setupBell().catch(() => {});
   setupGate();
