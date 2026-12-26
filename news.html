@@ -535,6 +535,10 @@
   // (التخزين لكل رابط لحاله)، فكان ينضم من جديد. فأول مرة بدون رقم محفوظ: لحظة على الرابط القديم في نفس الجوال،
   // وهو يرجّعه برمز مرة وحدة (news_dev_link) لو هو عضو، وإلا بـ nb=1 (جديد). مرة وحدة بس (sessionStorage)،
   // ومو من الشاشة الرئيسية (تطبيق الآيفون/الأندرويد: الرابط القديم ينفتح برّا).
+  // من تطبيق الزبائن (`?app=<رقم عشوائي>`، customer_app/lib/news.dart): الجسر يضيّع الرابط، فالرقم في الجلسة
+  let appN = q.get('app') || '';
+  try { if (/^[0-9a-f]{32}$/.test(appN)) sessionStorage.setItem('yn-app', appN); else appN = sessionStorage.getItem('yn-app') || ''; } catch (e) {}
+  if (!/^[0-9a-f]{32}$/.test(appN)) appN = '';
   const OLD_NEWS = 'https://yousef-saleh.github.io/yn-card/news.html';
   if (location.hostname === 'news.yousefnet.com' && !dev && !/^[0-9a-f]{64}$/.test(qLink) && !q.has('nb')) {
     let standalone = navigator.standalone === true, tried = false;
@@ -588,6 +592,34 @@
       if (home) u.searchParams.set('home', home);
       u.hash = location.hash;
       location.replace(u.toString());
+    })();
+    return;
+  }
+  // ===== نقل العضوية لتطبيق الزبائن =====
+  // الزبون فتحها من التطبيق: نرجّعه برمز مرة وحدة (news_dev_link) ومعه نفس الرقم العشوائي (التطبيق يرفض غيره).
+  // الأندرويد intent:// باسم حزمة تطبيقنا عشان ما يستلم الرمز تطبيق ثاني، وبزر لأن المتصفح يمنع فتح التطبيقات بدون ضغطة
+  if (appN) {
+    try { sessionStorage.removeItem('yn-app'); } catch (e) {}
+    document.body.innerHTML = '<div style="max-width:420px;margin:0 auto;text-align:center;padding:56px 20px;font-size:16px;line-height:1.8">'
+      + '<h2 id="apT" style="margin:0 0 8px;font-size:21px">لحظة…</h2><p id="apP" style="margin:0 0 20px"></p>'
+      + '<a id="apB" hidden style="display:block;background:#5BC2EE;color:#073449;border-radius:12px;padding:14px;font-weight:700;text-decoration:none">ارجع للتطبيق</a></div>';
+    const T = document.getElementById('apT'), P = document.getElementById('apP'), B = document.getElementById('apB');
+    const back = (code) => {
+      const to = 'news?s=' + appN + '&code=' + code;
+      B.href = /iPhone|iPad|iPod/.test(navigator.userAgent) ? 'yousefnet://' + to : 'intent://' + to + '#Intent;scheme=yousefnet;package=net.yousef.customer;end';
+      B.hidden = false;
+    };
+    (async () => {
+      await devReady;
+      let c;
+      try { c = await rpc('news_dev_link', { p_device: dev }); }
+      catch (e) { T.textContent = 'ما فيه نت'; P.textContent = 'تأكد إنك متصل بالنت، وارجع للتطبيق واضغط الزر مرة ثانية.'; return; }
+      if (typeof c === 'string' && /^[0-9a-f]{64}$/.test(c)) {
+        T.textContent = '✅ لقينا عضويتك'; P.textContent = 'اضغط الزر وتنتقل للتطبيق بكروتك واشتراكاتك.'; back(c);
+      } else {
+        T.textContent = 'ما لقينا عضوية في هذا المتصفح';
+        P.textContent = 'لو تستخدم القناة من متصفح ثاني خلّه المتصفح الافتراضي في جوالك وجرّب مرة ثانية. وإلا ارجع وانضم من التطبيق.'; back('');
+      }
     })();
     return;
   }
